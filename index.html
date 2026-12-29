@@ -193,7 +193,7 @@ body{-webkit-text-size-adjust:100%}
   <div class="wrap hbar">
     <a class="logo" href="#top" aria-label="News Studio home">
       <span class="logo-badge">N</span>
-      <span class="logo-text"><b>NEWS <span>STUDIO</span></b><small>LIVE • HEADLINES • WEATHER</small></span>
+      <span class="logo-text"><b>NEWS <span>STUDIO</span></b><small>GOOD READS • NYC • WEATHER</small></span>
     </a>
     <div class="hright">
       <span class="hweather" id="hWeather">NYC --°</span>
@@ -202,7 +202,7 @@ body{-webkit-text-size-adjust:100%}
     </div>
   </div>
   <div class="ticker" aria-label="Breaking headlines ticker">
-    <div class="ticker-label">⚡ BREAKING</div>
+    <div class="ticker-label">☀ GOOD NEWS</div>
     <div class="ticker-view"><div class="ticker-track" id="ticker"><a href="#headlines">Loading the latest real headlines…</a></div></div>
   </div>
 </header>
@@ -212,7 +212,7 @@ body{-webkit-text-size-adjust:100%}
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <div class="onair"><span class="livepill"><span class="dot"></span>ON AIR</span><h1>Now showing: <span class="chan-name" id="chanName">NBC News NOW</span></h1></div>
+          <div class="onair"><span class="livepill"><span class="dot"></span>ON AIR</span><h1>Now showing: <span class="chan-name" id="chanName">Sea Otters Live</span></h1></div>
           <div class="player" id="playerBox">
             <iframe id="player" title="Live news stream" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
@@ -222,11 +222,11 @@ body{-webkit-text-size-adjust:100%}
             <a class="btn ghost" id="watchLink" href="#" target="_blank" rel="noopener">Watch on YouTube ↗</a>
             <button class="btn ghost" id="nextChan" type="button">Next channel →</button>
           </div>
-          <p class="note">Official broadcaster streams, embedded from their own YouTube channels — nothing pirated. Tap play if your phone asks, then the player speaker for sound. If a channel shows unavailable in your area, tap Next channel.</p>
+          <p class="note">Official live streams embedded from their own YouTube channels — nothing pirated. Tap play if your phone asks, then the speaker for sound.</p>
         </div>
         <aside class="rail">
           <div class="panel topstory">
-            <h2>★ TOP STORY</h2>
+            <h2>★ A GOOD READ</h2>
             <div id="topStory"><p><span class="spin"></span>Loading top headlines…</p></div>
             <div class="progress"><i id="topProg"></i></div>
             <div class="dots" id="topDots"></div>
@@ -242,18 +242,19 @@ body{-webkit-text-size-adjust:100%}
 
   <section class="block wrap" id="headlines">
     <div class="sec-head">
-      <h2>Latest <span>Headlines</span></h2>
+      <h2>Good reads, <span>no stress</span></h2>
       <span class="updated" id="updated">Updating…</span>
       <span class="spacer"></span>
       <button class="btn" id="refreshBtn" type="button" style="border:2px solid var(--navy)">↻ Refresh</button>
     </div>
     <div class="tabs" id="tabs"></div>
     <form class="search" id="searchForm">
-      <input id="searchInput" type="search" placeholder="Search these headlines… (try: Cuba, Knicks, storm)" aria-label="Search headlines">
+      <input id="searchInput" type="search" placeholder="Search good reads… (try: NYC, pizza, animals, space)" aria-label="Search headlines">
       <button type="submit">Search</button>
     </form>
-    <div id="newsArea"><div class="status"><span class="spin"></span>Loading real headlines from ABC, NYT, Fox and more…</div></div>
-    <p class="updated" style="margin-top:12px">Every headline links straight to the publisher who reported it. Headlines auto-refresh every 10 minutes.</p>
+    <div class="tabs" id="quickSearch" aria-label="Quick searches"></div>
+    <div id="newsArea"><div class="status"><span class="spin"></span>Loading calm, feel-good reads…</div></div>
+    <p class="updated" style="margin-top:12px">No politics, no doom — every story links straight to its publisher and refreshes every 10 minutes.</p>
   </section>
 
   <section class="block wrap" id="weather">
@@ -263,7 +264,7 @@ body{-webkit-text-size-adjust:100%}
   </section>
 
   <section class="block wrap">
-    <div class="sec-head"><h2>Live <span>Lineup</span></h2><span class="updated">Tap a channel to tune in</span></div>
+    <div class="sec-head"><h2>Calm <span>Live TV</span></h2><span class="updated">Tap a channel to tune in — news is last, only if you want it</span></div>
     <div class="lineup" id="lineup"></div>
   </section>
 
@@ -278,8 +279,8 @@ body{-webkit-text-size-adjust:100%}
 
 <footer>
   <div class="wrap">
-    <p><b>NEWS STUDIO</b> — your own news channel: live official streams, a breaking ticker, real headlines and weather, updating all day.</p>
-    <p><b>Sources:</b> headlines direct from ABC News, The New York Times, Fox News, CNBC, MarketWatch, ESPN and DW publisher feeds — every story links to its source. Live video is embedded from each broadcaster’s official YouTube channel (NBC News, DW News, France 24, Al Jazeera English, TRT World). Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. All headlines, video and images belong to their publishers; availability can vary by country.</p>
+    <p><b>NEWS STUDIO</b> — the calm channel: good reads with no politics or doom, NYC life, weather and relaxing live TV, updating all day.</p>
+    <p><b>Sources:</b> stories direct from Atlas Obscura, The New York Times (NY region, science, arts, travel), ABC News entertainment, Fox lifestyle/science, ESPN and NASA publisher feeds, filtered to keep politics and stressful news out — every story links to its source. Live video is embedded from official YouTube channels (Monterey Bay Aquarium, NASA, NBC News). Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. All headlines, video and images belong to their publishers; availability can vary by country.</p>
     <p id="footUpdated"></p>
   </div>
 </footer>
@@ -300,19 +301,21 @@ tickClock();setInterval(tickClock,1000);
 
 /* ---------- live channels (official YouTube live embeds) ---------- */
 const CHANNELS=[
- {name:"NBC News NOW",tag:"USA",id:"UCeY0bbntWzzVIaj2z3QigXg",desc:"U.S. national news, live from NBC."},
- {name:"DW News",tag:"GERMANY",id:"UCknLrEdhRCp1aegoMqRaCZg",desc:"Germany's English world news, live."},
- {name:"France 24 English",tag:"FRANCE",id:"UCQfwfsi5VrQ8yKZ-UWmAEFg",desc:"International news from Paris, 24/7."},
- {name:"Al Jazeera English",tag:"GLOBAL",id:"UCNye-wNBqNL5ZzHSJj3l8Bg",desc:"Global news from Doha, live."},
- {name:"TRT World",tag:"TÜRKIYE",id:"UC7fWeaHhqgM4Ry-RMpM2YYw",desc:"World news from Istanbul, live."}
+ {name:"Sea Otters Live",tag:"CALM • ANIMALS",video:"abbR-Ttd-cA",desc:"Monterey Bay Aquarium otters, live and relaxing."},
+ {name:"Monterey Bay Cam",tag:"CALM • OCEAN",video:"fVa6-zCBR7A",desc:"Live ocean view from Monterey Bay Aquarium."},
+ {name:"Earth from Space",tag:"CALM • NASA",video:"1NnJYU17ulc",desc:"NASA live view of Earth from the space station."},
+ {name:"Shark Cam",tag:"CALM • AQUARIUM",video:"tEtg5Kg3voQ",desc:"Monterey Bay Aquarium shark cam, live."},
+ {name:"NBC News NOW",tag:"NEWS • OPTIONAL",id:"UCeY0bbntWzzVIaj2z3QigXg",desc:"Regular news, only if you want it."}
 ];
 let chanIdx=0;
 function tune(i,scroll){
   chanIdx=(i+CHANNELS.length)%CHANNELS.length;
   const c=CHANNELS[chanIdx];
-  $("#player").src="https://www.youtube-nocookie.com/embed/live_stream?channel="+c.id+"&autoplay=1&mute=1&rel=0&playsinline=1";
+  $("#player").src=c.video
+    ?"https://www.youtube-nocookie.com/embed/"+c.video+"?autoplay=1&mute=1&rel=0&playsinline=1"
+    :"https://www.youtube-nocookie.com/embed/live_stream?channel="+c.id+"&autoplay=1&mute=1&rel=0&playsinline=1";
   $("#chanName").textContent=c.name;
-  $("#watchLink").href="https://www.youtube.com/channel/"+c.id+"/live";
+  $("#watchLink").href=c.video?"https://www.youtube.com/watch?v="+c.video:"https://www.youtube.com/channel/"+c.id+"/live";
   document.querySelectorAll(".chip").forEach((el,j)=>el.classList.toggle("on",j===chanIdx));
   if(scroll)window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -329,33 +332,37 @@ tune(0,false);
 
 /* ---------- headlines ---------- */
 const FEEDS={
- "Top Stories":[
-   ["ABC News","https://abcnews.go.com/abcnews/topstories"],
-   ["The New York Times","https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml"],
-   ["Fox News","https://moxie.foxnews.com/google-publisher/latest.xml"]],
- "U.S.":[
-   ["ABC News","https://abcnews.go.com/abcnews/usheadlines"],
-   ["The New York Times","https://rss.nytimes.com/services/xml/rss/nyt/US.xml"],
-   ["Fox News","https://moxie.foxnews.com/google-publisher/us.xml"]],
- "World":[
-   ["ABC News","https://abcnews.go.com/abcnews/internationalheadlines"],
-   ["The New York Times","https://rss.nytimes.com/services/xml/rss/nyt/World.xml"],
-   ["Fox News","https://moxie.foxnews.com/google-publisher/world.xml"]],
- "Business":[
-   ["CNBC","https://www.cnbc.com/id/100003114/device/rss/rss.html"],
-   ["MarketWatch","https://feeds.marketwatch.com/marketwatch/topstories/"],
-   ["The New York Times","https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"]],
+ "Feel Good":[
+   ["Atlas Obscura","https://www.atlasobscura.com/feeds/latest"],
+   ["ABC News","https://abcnews.go.com/abcnews/entertainmentheadlines"],
+   ["Fox News","https://moxie.foxnews.com/google-publisher/lifestyle.xml"]],
+ "NYC":[
+   ["The New York Times","https://rss.nytimes.com/services/xml/rss/nyt/NYRegion.xml"],
+   ["Atlas Obscura","https://www.atlasobscura.com/feeds/latest"],
+   ["ABC News","https://abcnews.go.com/abcnews/entertainmentheadlines"]],
+ "Food & City Life":[
+   ["Fox News","https://moxie.foxnews.com/google-publisher/lifestyle.xml"],
+   ["The New York Times","https://rss.nytimes.com/services/xml/rss/nyt/Travel.xml"],
+   ["The New York Times","https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml"]],
+ "Science & Space":[
+   ["NASA","https://www.nasa.gov/rss/dyn/breaking_news.rss"],
+   ["The New York Times","https://rss.nytimes.com/services/xml/rss/nyt/Science.xml"],
+   ["Fox News","https://moxie.foxnews.com/google-publisher/science.xml"]],
+ "Arts & Culture":[
+   ["The New York Times","https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml"],
+   ["The New York Times","https://rss.nytimes.com/services/xml/rss/nyt/Books.xml"],
+   ["Atlas Obscura","https://www.atlasobscura.com/feeds/latest"]],
  "Sports":[
    ["ESPN","https://www.espn.com/espn/rss/news"],
-   ["Fox Sports","https://moxie.foxnews.com/google-publisher/sports.xml"],
-   ["DW Sports","https://rss.dw.com/rdf/rss-en-sports"]]
+   ["ABC News","https://abcnews.go.com/abcnews/sportsheadlines"],
+   ["Fox Sports","https://moxie.foxnews.com/google-publisher/sports.xml"]]
 };
 /* Real snapshot taken at build time — only shown if live feeds can't load, and labeled as such. */
-const FALLBACK=[{"title": "Cuba live updates: US Ambassador Mike Waltz defends military action", "link": "https://abcnews.com/International/live-updates/cuba-strike-live-updates-trump-us-targeted-cuban/?id=139205514", "source": "ABC News", "pubDate": "Tue, 29 Dec 2026 12:56:06 -0500", "desc": "President Donald Trump said early Monday morning that the U.S. launched \"a precision strike against Cuba to eliminate its offensive drone and missile program.\"", "thumb": "https://s.abcnews.com/images/International/un-10-ap-gmh-261229_1798561919864_hpMain_4x3t_384.jpg"}, {"title": "5 dead, more than 570,000 without power in Northeast", "link": "https://abcnews.com/US/500000-power-northeast-california-braces-life-threatening-flooding/story?id=139230997", "source": "ABC News", "pubDate": "Tue, 29 Dec 2026 13:21:03 -0500", "desc": "More than 570,000 customers from Virginia to Maine remained without power early Tuesday as a nor'easter continued to spin over New England.", "thumb": "https://s.abcnews.com/images/US/weather-2-ht-gmh-2612228_1798479164893_hpMain_4x3t_384.jpg"}, {"title": "Russia and Ukraine set to swap 700 POWs as Kyiv braces for a major missile strike", "link": "https://abcnews.com/International/wireStory/russia-ukraine-set-swap-700-pows-kyiv-braces-139229104", "source": "ABC News", "pubDate": "Tue, 29 Dec 2026 07:02:25 -0500", "desc": "A Ukrainian official says that Russia and Ukraine are set to swap 700 prisoners of war this week", "thumb": "https://s.abcnews.com/images/International/wirestory_0623d819e8b66487020f87b498a89173_4x3_384.jpg"}, {"title": "WATCH:  Baby Fever: Animal Edition", "link": "https://abcnews.com/video/139241143/", "source": "ABC News", "pubDate": "Tue, 29 Dec 2026 13:19:26 -0500", "desc": "Move over, celebrities! There's a new crew stealing the spotlight, and they're covered in fur, fluff and a little bit of blubber.", "thumb": "https://s.abcnews.com/images/GMA/261229_gma3_popnews_hpMain_4x3_384.jpg"}, {"title": "Why Trump Ordered Strikes on Cuba", "link": "https://www.nytimes.com/video/us/100000011368192/why-trump-ordered-strikes-on-cuba.html", "source": "The New York Times", "pubDate": "Tue, 29 Dec 2026 17:26:38 +0000", "desc": "The U.S. government released images that may have been Cuban drones targeted in strikes ordered by President Trump. According to independent analysts, these drones did not pose an immediate security risk to the mainland ", "thumb": ""}, {"title": "U.S. Attack on Cuba Comes After Year of Economic Crisis and Blackouts", "link": "https://www.nytimes.com/2026/12/29/world/americas/cuba-strikes-blackouts-food-economy.html", "source": "The New York Times", "pubDate": "Tue, 29 Dec 2026 16:11:41 +0000", "desc": "For months before Monday\u2019s military strike, Cubans endured blackouts, food lines and soaring prices. Those hardships also represent a threat to the Cuban government\u2019s survival.", "thumb": "https://static01.nyt.com/images/2026/12/29/multimedia/29int-cuba-crisis-bqft/29int-cuba-crisis-bqft-mediumSquareAt3X.jpg"}, {"title": "Trump\u2019s Strike on Cuba Could Embolden China on Taiwan", "link": "https://www.nytimes.com/2026/12/29/world/asia/trump-cuba-taiwan-china.html", "source": "The New York Times", "pubDate": "Tue, 29 Dec 2026 16:47:55 +0000", "desc": "Xi Jinping could use President Trump\u2019s claim to dominance over the Western Hemisphere to assert Chinese power in Asia.", "thumb": "https://static01.nyt.com/images/2026/12/29/multimedia/29int-taiwan-cuba-01-hwvk/29int-taiwan-cuba-01-hwvk-mediumSquareAt3X.jpg"}, {"title": "How The New York Times Is Fact-Checking Trump on Cuba Strikes", "link": "https://www.nytimes.com/2026/12/29/insider/trump-cuba-strikes-fact-checking.html", "source": "The New York Times", "pubDate": "Tue, 29 Dec 2026 15:53:48 +0000", "desc": "Our reporters and visual investigations journalists are drawing on sources, photos, satellite imagery and other information to shed new light on the U.S. strikes in Cuba.", "thumb": "https://static01.nyt.com/images/2026/12/28/multimedia/29insider-cuba-facts-image/28int-cuba-live-promo630-hlbw-mediumSquareAt3X.jpg"}, {"title": "How Megaspeed Became a Conduit for Nvidia Chips to China", "link": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html", "source": "The New York Times", "pubDate": "Tue, 29 Dec 2026 16:48:41 +0000", "desc": "Internal documents show how the Megaspeed executive Alice Huang, with help from Mr. Huang and others, turned her obscure Singaporean company into a conduit for American A.I. chips to China.", "thumb": "https://static01.nyt.com/images/2026/12/29/business/29biz-jensen-alice-rise/29biz-jensen-alice-rise-mediumSquareAt3X.jpg"}, {"title": "Valero Alamo Bowl preview shows Houston vs. Oregon could be the best college football game today", "link": "https://www.foxnews.com/outkick-betting/valero-alamo-bowl-preview-houston-vs-oregon-best-college-football-game-today", "source": "Fox News", "pubDate": "Tue, 29 Dec 2026 13:12:50 -0500", "desc": "During the Valero Alamo Bowl, the Houston Cougars and Oregon Ducks turn to backup quarterbacks, and the writer backs the over 60.5 in a statement game.", "thumb": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/09/1200/675/dylan-raiola-oregon-ducks-usc-trojans.jpg?ve=1&tl=1"}, {"title": "Clemson Tigers favored in Pop-Tarts Bowl as Drew Mestemaker's absence reshapes the matchup", "link": "https://www.foxnews.com/outkick-betting/clemson-tigers-favored-pop-tarts-bowl-drew-mestemaker-absence-reshapes-matchup", "source": "Fox News", "pubDate": "Tue, 29 Dec 2026 13:00:34 -0500", "desc": "The Pop-Tarts Bowl betting preview breaks down why Oklahoma State&apos;s missing pieces and Bowl Games opt-outs leave the writer leaning Clemson at -2.5.", "thumb": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/11/1200/675/dabo-swinney-clemson-georgia-tech_001.jpg?ve=1&tl=1"}, {"title": "US warns tourists to avoid crowds in one country over homemade explosives risk", "link": "https://www.foxnews.com/travel/us-warns-tourists-avoid-crowds-country-homemade-explosives-risk", "source": "Fox News", "pubDate": "Tue, 29 Dec 2026 13:00:28 -0500", "desc": "In a new travel alert, the U.S. Embassy in Dhaka issued a security alert warning Americans in Bangladesh about cocktail explosives reported in areas frequented by foreigners.", "thumb": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/1200/675/BANGLADESH-TRAVEL-ADVISORY-GRENADE-SAFETY-1.jpg?ve=1&tl=1"}];
-const FALLBACK_AT="Dec 29, 2026, about 1:25 PM ET";
-let currentCat="Top Stories", currentItems=[], topIdx=0, topTimer=null;
+const FALLBACK=[{"title": "Topiary Man of Pearl Alley in Columbus, Ohio", "link": "https://www.atlasobscura.com/places/topiary-man-of-pearl-alley", "source": "Atlas Obscura", "pubDate": "Tue, 29 Dec 2026 12:00:00 -0500", "desc": " About 50 feet above the junction of Pearl and Lynn alleys in downtown Columbus, a green figure with a briefcase strides along the edge of a rooftop, as if he's late for a meeting and about to step off. Most people walki", "thumb": ""}, {"title": "Romney Manor in Old Road Town, Saint Kitts and Nevis", "link": "https://www.atlasobscura.com/places/romney-manor", "source": "Atlas Obscura", "pubDate": "Tue, 29 Dec 2026 10:00:00 -0500", "desc": " This 400-year-old plantation once owned by Thomas Jefferson's great, great grandfather Samuel Jefferson is home to an artisanal batik factory.\nPrior to European conquest of what is now St. Kitts in 1623, the area that i", "thumb": ""}, {"title": "Silurian Mineral Springhouse in Waukesha, Wisconsin", "link": "https://www.atlasobscura.com/places/silurian-mineral-springhouse", "source": "Atlas Obscura", "pubDate": "Mon, 28 Dec 2026 12:00:00 -0500", "desc": " Silurian Mineral Springhouse is a one-story concrete octagonal building that sits in Waukesha Springs Park on the east side of Waukesha. It is all that remains of a beautifully landscaped spa catering to tourists who tr", "thumb": ""}, {"title": "Four Tree Island in Portsmouth, New Hampshire", "link": "https://www.atlasobscura.com/places/four-tree-island", "source": "Atlas Obscura", "pubDate": "Mon, 28 Dec 2026 10:00:00 -0500", "desc": " While not the smallest island in New Hampshire (that title goes to Becky's Garden on Lake Winnipesaukee), it is nevertheless a very small spit of land that has a very interesting history. Four Tree Island is roughly 3 a", "thumb": ""}, {"title": "The N.Y.C. Minimum Wage Is Stuck at $17. Can Mamdani Get It to $30?", "link": "https://www.nytimes.com/2026/12/29/nyregion/mamdani-nyc-minimum-wage-increase.html", "source": "The New York Times", "pubDate": "Tue, 29 Dec 2026 14:05:24 +0000", "desc": "Mayor Zohran Mamdani wants to work with state lawmakers to raise New York City\u2019s minimum wage. His progressive allies are frustrated that a scheduled increase was paused.", "thumb": "https://static01.nyt.com/images/2026/12/23/multimedia/00met-minimum-wage-01-hqtw/00met-minimum-wage-01-hqtw-mediumSquareAt3X.jpg"}, {"title": "New Year, New Laws: From A.I. Safety to Caps on Legislators\u2019 Pay", "link": "https://www.nytimes.com/2026/12/29/nyregion/new-york-laws-2027-ai-health-insurance.html", "source": "The New York Times", "pubDate": "Tue, 29 Dec 2026 13:58:49 +0000", "desc": "New York State is regulating A.I. developers, setting rules to protect children who use chatbots and social media, and limiting lawmakers\u2019 outside income.", "thumb": "https://static01.nyt.com/images/2027/01/03/nyregion/03met-new-laws-zbml/00met-new-laws-zbml-mediumSquareAt3X.jpg"}, {"title": "Mamdani Gave Them 15 Seconds of Fame. Did He Solve Their Problems?", "link": "https://www.nytimes.com/2026/12/28/nyregion/mamdani-new-yorkers-fame.html", "source": "The New York Times", "pubDate": "Mon, 28 Dec 2026 08:00:12 +0000", "desc": "Mayor Zohran Mamdani has personally attended to problems raised by New Yorkers, sometimes including them in videos. But does it help?", "thumb": "https://static01.nyt.com/images/2026/12/22/multimedia/00met-mamdani-everyday-people-02-fzvk/00met-mamdani-everyday-people-02-fzvk-mediumSquareAt3X.jpg"}, {"title": "New Yorkers: Tell Us How You Pay for Your Life in the City", "link": "https://www.nytimes.com/2026/12/28/nyregion/affording-new-york-money-callout.html", "source": "The New York Times", "pubDate": "Mon, 28 Dec 2026 08:00:05 +0000", "desc": "The New York Times is looking for New Yorkers who want to talk about how much they make, and what they spend it on.", "thumb": "https://static01.nyt.com/images/2026/12/18/multimedia/00met-affording-callout-fgct/00met-affording-callout-fgct-mediumSquareAt3X.jpg"}, {"title": "Lithuanian soprano rides in to rescue new Met production of Puccini's 'La Fanciulla del West'", "link": "https://abcnews.com/Entertainment/wireStory/lithuanian-soprano-rides-rescue-new-met-production-puccinis-139213239", "source": "ABC News", "pubDate": "Mon, 28 Dec 2026 11:17:13 -0500", "desc": "Vida Miknevi&#269;i&#363;t&#279; steps into the spotlight at the Metropolitan Opera, taking on the lead role in Puccini&rsquo;s &ldquo;La Fanciulla del West.&rdquo;", "thumb": "https://s.abcnews.com/images/Weird/wirestory_93ca6c76837ffccc175d6a6f7d6abb31_4x3_384.jpg"}, {"title": "\u2018Avengers: Doomsday\u2019 fights off newcomers \u2018Jumanji\u2019 and \u2018Werwulf\u2019 at the box office", "link": "https://abcnews.com/Entertainment/wireStory/avengers-doomsday-fights-off-newcomers-jumanji-werwulf-box-139197586", "source": "ABC News", "pubDate": "Mon, 28 Dec 2026 09:29:30 -0500", "desc": "&quot;Avengers: Doomsday&quot; adds $118 million in its second weekend.", "thumb": "https://s.abcnews.com/images/Entertainment/wirestory_7b9788518b04a9642e8fc959bfa364e9_4x3_384.jpg"}, {"title": "Cedric Doumbe knocks out YouTuber-turned-boxer Jake Paul in 6th round", "link": "https://abcnews.com/Entertainment/wireStory/cedric-doumbe-knocks-youtuber-turned-boxer-jake-paul-139175008", "source": "ABC News", "pubDate": "Thu, 24 Dec 2026 18:35:18 -0500", "desc": "YouTuber-turned-boxer Jake Paul has been knocked out by Cedric Doumbe in another brutal defeat after returning to the ring following a one-year absence", "thumb": "https://s.abcnews.com/images/Sports/wirestory_5935aaf9f9e4e8660433ad407273751e_4x3_384.jpg"}, {"title": "\u2018Surfing Santa\u2019 catches waves in Southern California", "link": "https://abcnews.com/Entertainment/wireStory/surfing-santa-catches-waves-southern-california-139160113", "source": "ABC News", "pubDate": "Wed, 23 Dec 2026 22:43:24 -0500", "desc": "A surfer known as &ldquo;Surfing Santa&rdquo; wears a red wet suit and rides a longboard in the Pacific Ocean in Southern California just before Christmas Eve", "thumb": "https://s.abcnews.com/images/US/wirestory_2950b6130a1d624900d3e41ae1608dd5_4x3_384.jpg"}];
+const FALLBACK_AT="Dec 29, 2026, about 1:55 PM ET";
+let currentCat="Feel Good", currentItems=[], topIdx=0, topTimer=null;
 const cache={};
-try{Object.assign(cache,JSON.parse(localStorage.getItem("ns-cache-v3")||"{}"));}catch(e){}
+try{Object.assign(cache,JSON.parse(localStorage.getItem("ns-cache-v4")||"{}"));}catch(e){}
 
 function timeAgo(d){
   const t=Date.parse(d);
@@ -366,6 +373,9 @@ function timeAgo(d){
   const dd=Math.round(h/24); return dd+(dd===1?" day ago":" days ago");
 }
 const JUNK=/show schedule|sneak peek|how to watch|streaming on|episode schedule/i;
+/* Calm filter: no politics, war, crime or doom in the reading feed. */
+const STRESS=/\b(trump|biden|president|congress|senate|election|democrat|republican|politic|war|attack|missile|bomb|kill|killed|dead|death|died|murder|shoot|shooting|gun|police|arrest|crime|court|lawsuit|prison|hostage|terror|outbreak|crisis|disaster|protest|riot|scandal|accused|guilty|verdict|deport|tariff|inflation|recession|layoff|shutdown|threat|outrage|slams|blasts|feud|recall|warning|alert|fire|flood|hurricane|earthquake|virus|cancer|injury|injured|surgery|hospital)\b/i;
+const calm=it=>!STRESS.test(it.title+" "+it.desc);
 async function fetchFeed(source,url){
   const r=await fetch(url,{cache:"no-store"});
   if(!r.ok)throw new Error(r.status);
@@ -381,7 +391,7 @@ async function fetchFeed(source,url){
     return {title:strip(pick(it,"title")),link:pick(it,"link"),source:source,
       pubDate:pick(it,"pubDate")||pick(it,"dc:date"),
       desc:strip(pick(it,"description")).slice(0,240),thumb:thumb};
-  }).filter(it=>it.title&&it.link&&!JUNK.test(it.title));
+  }).filter(it=>it.title&&it.link&&!JUNK.test(it.title)&&calm(it));
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function loadCategory(cat,force){
@@ -392,6 +402,10 @@ async function loadCategory(cat,force){
   $("#newsArea").innerHTML='<div class="status"><span class="spin"></span>Loading '+esc(cat)+' headlines…</div>';
   const settled=await Promise.allSettled(FEEDS[cat].map(([source,url])=>fetchFeed(source,url)));
   let items=settled.flatMap(r=>r.status==="fulfilled"?r.value:[]);
+  if(cat==="NYC"){
+    const nycTerms=/new york|nyc|manhattan|brooklyn|queens|bronx|harlem|staten island|subway|central park|broadway/i;
+    items=items.filter(it=>it.source==="The New York Times"||nycTerms.test(it.title+" "+it.desc));
+  }
   /* dedupe by title, newest first */
   const seen=new Set();
   items=items.filter(it=>{const k=it.title.toLowerCase().slice(0,80);if(seen.has(k))return false;seen.add(k);return true;});
@@ -402,10 +416,10 @@ async function loadCategory(cat,force){
   items=mixed.slice(0,18);
   if(items.length){
     cache[cat]={at:Date.now(),items};
-    try{localStorage.setItem("ns-cache-v3",JSON.stringify(cache));}catch(e){}
+    try{localStorage.setItem("ns-cache-v4",JSON.stringify(cache));}catch(e){}
     renderNews(items,Date.now(),false);
   }else if(hit){renderNews(hit.items,hit.at,true);}
-  else if(cat==="Top Stories"){renderNews(FALLBACK,0,true);}
+  else if(cat==="Feel Good"){renderNews(FALLBACK,0,true);}
   else{
     $("#updated").textContent="The headline feeds are busy right now — give it a few seconds and tap Try again.";
     $("#newsArea").innerHTML='<div class="status">'+esc(cat)+' headlines could not load just now (a publisher feed did not answer).<br><button class="btn red" style="margin-top:12px" onclick="loadCategory(currentCat,true)">↻ Try again</button></div>';
@@ -462,13 +476,64 @@ function restartTop(items){clearInterval(topTimer);topTimer=setInterval(()=>show
 $("#tabs").innerHTML=Object.keys(FEEDS).map(c=>'<button type="button" class="tab" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join("");
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>loadCategory(t.dataset.cat,false)));
 $("#refreshBtn").addEventListener("click",()=>loadCategory(currentCat,true));
+const SYNONYMS={
+ "nyc":["nyc","new york","manhattan","brooklyn","queens","bronx","harlem","staten island","subway","central park","broadway","knicks","yankees","mets"],
+ "new york":["nyc","new york","manhattan","brooklyn","queens","bronx","harlem","staten island","subway","central park","broadway"],
+ "train":["train","subway","transit","rail","station","metro"],
+ "subway":["subway","train","transit","station","new york"],
+ "pizza":["pizza","food","restaurant","eat","bakery","coffee"],
+ "food":["food","restaurant","eat","pizza","bakery","coffee","chef","recipe"],
+ "animals":["animal","dog","cat","zoo","otter","bird","whale","shark","pet","wildlife"],
+ "space":["space","nasa","moon","mars","planet","star","astronaut","telescope","galaxy"],
+ "music":["music","song","concert","album","singer","band","jazz"],
+ "movie":["movie","film","cinema","actor","actress","hollywood"],
+ "knicks":["knicks","nba","basketball","new york"],
+ "weather":["weather","sunny","rain","snow","forecast","temperature"]
+};
+let poolCache=null;
+async function getPool(){
+  if(poolCache&&Date.now()-poolCache.at<10*60*1000)return poolCache.items;
+  const urls=[...new Map(Object.values(FEEDS).flat().map(f=>[f[1],f])).values()];
+  const settled=await Promise.allSettled(urls.map(([source,url])=>fetchFeed(source,url)));
+  let items=settled.flatMap(r=>r.status==="fulfilled"?r.value:[]);
+  const seen=new Set();
+  items=items.filter(it=>{const k=it.title.toLowerCase().slice(0,80);if(seen.has(k))return false;seen.add(k);return true;});
+  poolCache={at:Date.now(),items};
+  return items;
+}
+async function runSearch(qRaw){
+  const q=qRaw.trim().toLowerCase();
+  if(!q){drawCards(currentItems);return;}
+  $("#newsArea").innerHTML='<div class="status"><span class="spin"></span>Searching good reads for “'+esc(qRaw.trim())+'”…</div>';
+  const terms=SYNONYMS[q]||q.split(/\s+/).filter(w=>w.length>2);
+  const pool=await getPool();
+  const scored=pool.map(it=>{
+    const title=it.title.toLowerCase(),body=(it.title+" "+it.desc+" "+it.source).toLowerCase();
+    let score=0;terms.forEach(t=>{if(title.includes(t))score+=3;else if(body.includes(t))score+=1;});
+    return {it,score};
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.it);
+  if(scored.length){
+    $("#updated").textContent="Found "+scored.length+" good read"+(scored.length===1?"":"s")+" for “"+qRaw.trim()+"” — tap any story to read it at the source";
+    drawCards(scored.slice(0,18));
+  }else{
+    /* Never a dead end: show NYC + feel-good reads instead. */
+    const nycTerms=/new york|nyc|manhattan|brooklyn|queens|bronx|harlem|subway|broadway/i;
+    const fallback=[...pool.filter(it=>nycTerms.test(it.title+" "+it.desc)),...pool].slice(0,18);
+    $("#updated").textContent="No exact match for “"+qRaw.trim()+"” yet — here are NYC + feel-good reads instead";
+    drawCards(fallback.length?fallback:currentItems);
+  }
+  document.querySelector("#headlines").scrollIntoView({behavior:"smooth"});
+}
 $("#searchForm").addEventListener("submit",e=>{
   e.preventDefault();
-  const q=$("#searchInput").value.trim().toLowerCase();
-  if(!q){drawCards(currentItems);return;}
-  drawCards(currentItems.filter(it=>(it.title+" "+it.desc+" "+it.source).toLowerCase().includes(q)));
+  runSearch($("#searchInput").value);
 });
-loadCategory("Top Stories",false);
+const QUICK=["NYC","Subway","Pizza","Animals","Space","Knicks","Movies","Music"];
+$("#quickSearch").innerHTML=QUICK.map(q=>'<button type="button" class="tab" data-q="'+q+'">'+q+'</button>').join("");
+document.querySelectorAll("#quickSearch .tab").forEach(b=>b.addEventListener("click",()=>{
+  $("#searchInput").value=b.dataset.q;runSearch(b.dataset.q);
+}));
+loadCategory("Feel Good",false);
 setInterval(()=>loadCategory(currentCat,true),10*60*1000);
 
 /* ---------- weather (Open-Meteo, no key) ---------- */
