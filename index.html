@@ -157,6 +157,35 @@ footer a{color:var(--gold);font-weight:700}
  .ticker-label{padding:9px 10px}
 }
 @media(prefers-reduced-motion:reduce){.ticker-track{animation-duration:200s}.dot{animation:none}}
+
+/* phone fit fix (John screenshot 2026-12-29: page wider than screen) */
+html,body{overflow-x:clip;max-width:100%}
+body{-webkit-text-size-adjust:100%}
+.hero-grid>*{min-width:0}
+.rail,.panel,.player,.chips,.tabs,.cities{min-width:0;max-width:100%}
+.wx-days{grid-template-columns:repeat(5,minmax(0,1fr))}
+.grid,.lineup{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card,.card h3,.topstory h3{overflow-wrap:break-word}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ .hbar{gap:8px}
+ .logo-badge{font-size:19px;padding:7px 8px}
+ .logo-text b{font-size:16px;white-space:nowrap}
+ .logo-text small{display:none}
+ .clock{font-size:12px}
+ .clock small{display:none}
+ .livepill{padding:6px 8px;font-size:11px}
+ .ticker-label{font-size:11px;padding:8px}
+ .onair h1{font-size:17px}
+ .chips{flex-wrap:wrap;overflow:visible}
+ .chip{flex:1 1 30%;padding:9px 8px;font-size:13px;text-align:center}
+ .player-bar .btn{flex:1 1 30%;justify-content:center;padding:11px 6px;font-size:13px}
+ .grid,.lineup{grid-template-columns:minmax(0,1fr)}
+ .wx-big{grid-template-columns:minmax(0,1fr)}
+ .wx-temp{font-size:36px}
+ .sec-head h2{font-size:23px}
+ .search button{padding:0 14px}
+}
 </style>
 </head>
 <body>
@@ -193,7 +222,7 @@ footer a{color:var(--gold);font-weight:700}
             <a class="btn ghost" id="watchLink" href="#" target="_blank" rel="noopener">Watch on YouTube ↗</a>
             <button class="btn ghost" id="nextChan" type="button">Next channel →</button>
           </div>
-          <p class="note">Official broadcaster streams, embedded from their own YouTube channels — nothing pirated. Streams start muted (browser rule); tap the player speaker for sound. If a channel shows unavailable in your area, tap Next channel.</p>
+          <p class="note">Official broadcaster streams, embedded from their own YouTube channels — nothing pirated. Tap play if your phone asks, then the player speaker for sound. If a channel shows unavailable in your area, tap Next channel.</p>
         </div>
         <aside class="rail">
           <div class="panel topstory">
@@ -326,7 +355,7 @@ const FALLBACK=[{"title": "Cuba live updates: US Ambassador Mike Waltz defends m
 const FALLBACK_AT="Dec 29, 2026, about 1:25 PM ET";
 let currentCat="Top Stories", currentItems=[], topIdx=0, topTimer=null;
 const cache={};
-try{Object.assign(cache,JSON.parse(localStorage.getItem("ns-cache-v2")||"{}"));}catch(e){}
+try{Object.assign(cache,JSON.parse(localStorage.getItem("ns-cache-v3")||"{}"));}catch(e){}
 
 function timeAgo(d){
   const t=Date.parse(d);
@@ -373,7 +402,7 @@ async function loadCategory(cat,force){
   items=mixed.slice(0,18);
   if(items.length){
     cache[cat]={at:Date.now(),items};
-    try{localStorage.setItem("ns-cache-v2",JSON.stringify(cache));}catch(e){}
+    try{localStorage.setItem("ns-cache-v3",JSON.stringify(cache));}catch(e){}
     renderNews(items,Date.now(),false);
   }else if(hit){renderNews(hit.items,hit.at,true);}
   else if(cat==="Top Stories"){renderNews(FALLBACK,0,true);}
