@@ -250,7 +250,7 @@ footer a{color:var(--gold);font-weight:700}
 <footer>
   <div class="wrap">
     <p><b>NEWS STUDIO</b> — your own news channel: live official streams, a breaking ticker, real headlines and weather, updating all day.</p>
-    <p><b>Sources:</b> headlines direct from ABC News, The New York Times, Fox News, CNBC, MarketWatch, ESPN and DW publisher feeds — every story links to its source. Live video is embedded from each broadcaster’s official YouTube channel (NBC News, ABC News, DW News, France 24, Al Jazeera English, TRT World). Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. All headlines, video and images belong to their publishers; availability can vary by country.</p>
+    <p><b>Sources:</b> headlines direct from ABC News, The New York Times, Fox News, CNBC, MarketWatch, ESPN and DW publisher feeds — every story links to its source. Live video is embedded from each broadcaster’s official YouTube channel (NBC News, DW News, France 24, Al Jazeera English, TRT World). Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. All headlines, video and images belong to their publishers; availability can vary by country.</p>
     <p id="footUpdated"></p>
   </div>
 </footer>
@@ -272,7 +272,6 @@ tickClock();setInterval(tickClock,1000);
 /* ---------- live channels (official YouTube live embeds) ---------- */
 const CHANNELS=[
  {name:"NBC News NOW",tag:"UNITED STATES",id:"UCeY0bbntWzzVIaj2z3QigXg",desc:"U.S. national news, live from NBC."},
- {name:"ABC News Live",tag:"UNITED STATES",id:"UCBi2mrWuNuyYy4gbM6fU18Q",desc:"ABC's 24/7 streaming news channel, live."},
  {name:"DW News",tag:"GERMANY • WORLD",id:"UCknLrEdhRCp1aegoMqRaCZg",desc:"Germany's English world news, live."},
  {name:"France 24 English",tag:"FRANCE • WORLD",id:"UCQfwfsi5VrQ8yKZ-UWmAEFg",desc:"International news from Paris, 24/7."},
  {name:"Al Jazeera English",tag:"GLOBAL",id:"UCNye-wNBqNL5ZzHSJj3l8Bg",desc:"Global news from Doha, live."},
@@ -368,7 +367,10 @@ async function loadCategory(cat,force){
   const seen=new Set();
   items=items.filter(it=>{const k=it.title.toLowerCase().slice(0,80);if(seen.has(k))return false;seen.add(k);return true;});
   items.sort((a,b)=>(Date.parse(b.pubDate)||0)-(Date.parse(a.pubDate)||0));
-  items=items.slice(0,18);
+  const bySrc={};items.forEach(it=>{(bySrc[it.source]=bySrc[it.source]||[]).push(it);});
+  const mixed=[];let more=true;
+  while(more){more=false;for(const k in bySrc){if(bySrc[k].length){mixed.push(bySrc[k].shift());more=true;}}}
+  items=mixed.slice(0,18);
   if(items.length){
     cache[cat]={at:Date.now(),items};
     try{localStorage.setItem("ns-cache-v2",JSON.stringify(cache));}catch(e){}
