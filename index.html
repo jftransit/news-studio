@@ -223,7 +223,7 @@ footer a{color:var(--gold);font-weight:700}
       <input id="searchInput" type="search" placeholder="Search these headlines… (try: Cuba, Knicks, storm)" aria-label="Search headlines">
       <button type="submit">Search</button>
     </form>
-    <div id="newsArea"><div class="status"><span class="spin"></span>Loading real headlines from BBC, NPR, CBS and more…</div></div>
+    <div id="newsArea"><div class="status"><span class="spin"></span>Loading real headlines from BBC, NPR and more…</div></div>
     <p class="updated" style="margin-top:12px">Every headline links straight to the publisher who reported it. Headlines auto-refresh every 10 minutes.</p>
   </section>
 
@@ -250,7 +250,7 @@ footer a{color:var(--gold);font-weight:700}
 <footer>
   <div class="wrap">
     <p><b>NEWS STUDIO</b> — your own news channel: live official streams, a breaking ticker, real headlines and weather, updating all day.</p>
-    <p><b>Sources:</b> headlines from BBC News, NPR, CBS News, The Guardian, Al Jazeera and ESPN publisher feeds — every story links to its source. Live video is embedded from each broadcaster’s official YouTube channel (NBC News, Sky News, DW News, France 24, Al Jazeera English, TRT World). Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. All headlines, video and images belong to their publishers; availability can vary by country.</p>
+    <p><b>Sources:</b> headlines from BBC News, NPR, The Guardian, Al Jazeera and ESPN publisher feeds — every story links to its source. Live video is embedded from each broadcaster’s official YouTube channel (NBC News, Sky News, DW News, France 24, Al Jazeera English, TRT World). Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. All headlines, video and images belong to their publishers; availability can vary by country.</p>
     <p id="footUpdated"></p>
   </div>
 </footer>
@@ -303,16 +303,13 @@ tune(0,false);
 const FEEDS={
  "Top Stories":[
    ["BBC News","https://feeds.bbci.co.uk/news/rss.xml"],
-   ["NPR","https://feeds.npr.org/1001/rss.xml"],
-   ["CBS News","https://www.cbsnews.com/latest/rss/main"]],
+   ["NPR","https://feeds.npr.org/1001/rss.xml"]],
  "U.S.":[
    ["BBC News","https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml"],
-   ["The Guardian","https://www.theguardian.com/us-news/rss"],
-   ["NPR","https://feeds.npr.org/1003/rss.xml"]],
+   ["The Guardian","https://www.theguardian.com/us-news/rss"]],
  "World":[
    ["BBC News","https://feeds.bbci.co.uk/news/world/rss.xml"],
-   ["Al Jazeera","https://www.aljazeera.com/xml/rss/all.xml"],
-   ["The Guardian","https://www.theguardian.com/world/rss"]],
+   ["Al Jazeera","https://www.aljazeera.com/xml/rss/all.xml"]],
  "Business":[
    ["BBC News","https://feeds.bbci.co.uk/news/business/rss.xml"],
    ["NPR","https://feeds.npr.org/1006/rss.xml"]],
@@ -338,7 +335,8 @@ function timeAgo(d){
 const JUNK=/show schedule|sneak peek|how to watch|streaming on|episode schedule/i;
 async function fetchFeed(source,url){
   const api="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(url);
-  const r=await fetch(api,{cache:"no-store"});
+  let r=await fetch(api,{cache:"no-store"});
+  if(r.status===429){await sleep(5000);r=await fetch(api,{cache:"no-store"});}
   if(!r.ok)throw new Error(r.status);
   const d=await r.json();
   if(d.status!=="ok"||!Array.isArray(d.items))throw new Error("feed");
@@ -358,7 +356,7 @@ async function loadCategory(cat,force){
   let items=[],ok=0;
   for(const [source,url] of FEEDS[cat]){
     try{items=items.concat(await fetchFeed(source,url));ok++;}catch(e){}
-    await sleep(650); /* stay under the feed service rate limit */
+    await sleep(1300); /* stay under the feed service rate limit */
   }
   /* dedupe by title, newest first */
   const seen=new Set();
@@ -370,7 +368,11 @@ async function loadCategory(cat,force){
     try{localStorage.setItem("ns-cache-v1",JSON.stringify(cache));}catch(e){}
     renderNews(items,Date.now(),false);
   }else if(hit){renderNews(hit.items,hit.at,true);}
-  else{renderNews(FALLBACK,0,true);}
+  else if(cat==="Top Stories"){renderNews(FALLBACK,0,true);}
+  else{
+    $("#updated").textContent="The headline feeds are busy right now — give it a few seconds and tap Try again.";
+    $("#newsArea").innerHTML='<div class="status">'+esc(cat)+' headlines could not load just now (the free feed service limits how fast stories can be pulled).<br><button class="btn red" style="margin-top:12px" onclick="loadCategory(currentCat,true)">↻ Try again</button></div>';
+  }
 }
 function renderNews(items,at,stale){
   currentItems=items;
