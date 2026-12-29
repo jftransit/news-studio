@@ -42,7 +42,7 @@ header{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,var(--n
 .ticker-track{display:inline-flex;gap:0;white-space:nowrap;animation:tick 90s linear infinite;will-change:transform}
 .ticker:hover .ticker-track,.ticker:active .ticker-track{animation-play-state:paused}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.ticker-track a{text-decoration:none;font-weight:700;font-size:14px;padding:9px 6px}
+.ticker-track a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:9px 6px}
 .ticker-track a:hover{color:var(--red)}
 .ticker-track .sep{color:var(--red);font-weight:900;padding:9px 10px}
 .ticker-track .src{color:var(--mut);font-weight:600;font-size:12px}
@@ -223,7 +223,7 @@ footer a{color:var(--gold);font-weight:700}
       <input id="searchInput" type="search" placeholder="Search these headlines… (try: Cuba, Knicks, storm)" aria-label="Search headlines">
       <button type="submit">Search</button>
     </form>
-    <div id="newsArea"><div class="status"><span class="spin"></span>Loading real headlines from BBC, NPR and more…</div></div>
+    <div id="newsArea"><div class="status"><span class="spin"></span>Loading real headlines from ABC, NYT, Fox and more…</div></div>
     <p class="updated" style="margin-top:12px">Every headline links straight to the publisher who reported it. Headlines auto-refresh every 10 minutes.</p>
   </section>
 
@@ -250,7 +250,7 @@ footer a{color:var(--gold);font-weight:700}
 <footer>
   <div class="wrap">
     <p><b>NEWS STUDIO</b> — your own news channel: live official streams, a breaking ticker, real headlines and weather, updating all day.</p>
-    <p><b>Sources:</b> headlines from BBC News, NPR, The Guardian, Al Jazeera and ESPN publisher feeds — every story links to its source. Live video is embedded from each broadcaster’s official YouTube channel (NBC News, Sky News, DW News, France 24, Al Jazeera English, TRT World). Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. All headlines, video and images belong to their publishers; availability can vary by country.</p>
+    <p><b>Sources:</b> headlines direct from ABC News, The New York Times, Fox News, CNBC, MarketWatch, ESPN and DW publisher feeds — every story links to its source. Live video is embedded from each broadcaster’s official YouTube channel (NBC News, ABC News, DW News, France 24, Al Jazeera English, TRT World). Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. All headlines, video and images belong to their publishers; availability can vary by country.</p>
     <p id="footUpdated"></p>
   </div>
 </footer>
@@ -272,7 +272,7 @@ tickClock();setInterval(tickClock,1000);
 /* ---------- live channels (official YouTube live embeds) ---------- */
 const CHANNELS=[
  {name:"NBC News NOW",tag:"UNITED STATES",id:"UCeY0bbntWzzVIaj2z3QigXg",desc:"U.S. national news, live from NBC."},
- {name:"Sky News",tag:"UNITED KINGDOM",id:"UCoMdktPbSTixAyNGwb-UYkQ",desc:"Britain's 24/7 news channel, live."},
+ {name:"ABC News Live",tag:"UNITED STATES",id:"UCBi2mrWuNuyYy4gbM6fU18Q",desc:"ABC's 24/7 streaming news channel, live."},
  {name:"DW News",tag:"GERMANY • WORLD",id:"UCknLrEdhRCp1aegoMqRaCZg",desc:"Germany's English world news, live."},
  {name:"France 24 English",tag:"FRANCE • WORLD",id:"UCQfwfsi5VrQ8yKZ-UWmAEFg",desc:"International news from Paris, 24/7."},
  {name:"Al Jazeera English",tag:"GLOBAL",id:"UCNye-wNBqNL5ZzHSJj3l8Bg",desc:"Global news from Doha, live."},
@@ -302,30 +302,35 @@ tune(0,false);
 /* ---------- headlines ---------- */
 const FEEDS={
  "Top Stories":[
-   ["BBC News","https://feeds.bbci.co.uk/news/rss.xml"],
-   ["NPR","https://feeds.npr.org/1001/rss.xml"]],
+   ["ABC News","https://abcnews.go.com/abcnews/topstories"],
+   ["The New York Times","https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml"],
+   ["Fox News","https://moxie.foxnews.com/google-publisher/latest.xml"]],
  "U.S.":[
-   ["BBC News","https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml"],
-   ["The Guardian","https://www.theguardian.com/us-news/rss"]],
+   ["ABC News","https://abcnews.go.com/abcnews/usheadlines"],
+   ["The New York Times","https://rss.nytimes.com/services/xml/rss/nyt/US.xml"],
+   ["Fox News","https://moxie.foxnews.com/google-publisher/us.xml"]],
  "World":[
-   ["BBC News","https://feeds.bbci.co.uk/news/world/rss.xml"],
-   ["Al Jazeera","https://www.aljazeera.com/xml/rss/all.xml"]],
+   ["ABC News","https://abcnews.go.com/abcnews/internationalheadlines"],
+   ["The New York Times","https://rss.nytimes.com/services/xml/rss/nyt/World.xml"],
+   ["Fox News","https://moxie.foxnews.com/google-publisher/world.xml"]],
  "Business":[
-   ["BBC News","https://feeds.bbci.co.uk/news/business/rss.xml"],
-   ["NPR","https://feeds.npr.org/1006/rss.xml"]],
+   ["CNBC","https://www.cnbc.com/id/100003114/device/rss/rss.html"],
+   ["MarketWatch","https://feeds.marketwatch.com/marketwatch/topstories/"],
+   ["The New York Times","https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"]],
  "Sports":[
-   ["BBC Sport","https://feeds.bbci.co.uk/sport/rss.xml"],
-   ["ESPN","https://www.espn.com/espn/rss/news"]]
+   ["ESPN","https://www.espn.com/espn/rss/news"],
+   ["Fox Sports","https://moxie.foxnews.com/google-publisher/sports.xml"],
+   ["DW Sports","https://rss.dw.com/rdf/rss-en-sports"]]
 };
 /* Real snapshot taken at build time — only shown if live feeds can't load, and labeled as such. */
-const FALLBACK=[{"title": "UN Security Council to hold meeting today after Cuba strikes", "link": "https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/", "source": "CBS News", "pubDate": "2026-12-29 12:10:48", "desc": "President Trump announced Monday that predawn military airstrikes had been launched in Cuba, destroying a military facility and a naval shipyard.", "thumb": ""}, {"title": "New details emerge after woman killed by Oregon police officer", "link": "https://www.cbsnews.com/news/katie-timmernan-shot-killed-oregon-police-officer-unarmed-investigators-say/", "source": "CBS News", "pubDate": "2026-12-29 11:54:18", "desc": "Katie Timmerman, who was shot and killed by a police officer outside a grocery store in rural Oregon, was unarmed, according to state investigators.", "thumb": ""}, {"title": "British couple jailed in Iran plead for release in letter", "link": "https://www.cbsnews.com/news/iran-british-couple-jailed-plead-release-craig-lindsay-foreman/", "source": "CBS News", "pubDate": "2026-12-29 11:34:32", "desc": "Lindsay and Craig Foreman, who have been in jail in Iran for two years, have urged for help in being released from the notorious Evin prison.", "thumb": ""}, {"title": "Maps show where nor'easter could cause holiday travel headache", "link": "https://www.cbsnews.com/news/potential-noreaster-holiday-travel-atmospheric-river-storms/", "source": "CBS News", "pubDate": "2026-12-29 10:43:42", "desc": "At least three people have been killed by downed trees in the mid-Atlantic and Northeast.", "thumb": ""}, {"title": "Watch: People elated and dancing in Miami's Little Havana", "link": "https://www.bbc.co.uk/news/videos/ck5yy00gl0r1o?at_medium=RSS&at_campaign=rss", "source": "BBC News", "pubDate": "2026-12-29 08:06:39", "desc": "BBC correspondent Samira Hussain reported from Miami's Little Havana as people celebrated the US launching strikes on Cuba.", "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8a42/live/986497b0-0346-11f2-83aa-1be806eb3ef7.jpg"}, {"title": "'Huge disappointment' or 'very hopeful': How Americans feel about Cuba strikes", "link": "https://www.bbc.co.uk/news/articles/cwj33e3vxmglo?at_medium=RSS&at_campaign=rss", "source": "BBC News", "pubDate": "2026-12-29 15:03:20", "desc": "While some Americans have welcomed the military action, others worry about the potential for involvement in another conflict.", "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/14d0/live/829f7f80-0373-11f2-b462-6bbda1ac84cb.jpg"}, {"title": "Democrats push war powers measure after Trump's strikes on Cuba", "link": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss", "source": "BBC News", "pubDate": "2026-12-29 01:41:10", "desc": "Top Democrats say they are unsatisfied with the Trump administration's justification for the strikes and threatened to curb military funding.", "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e046/live/4a9dc1c0-0326-11f2-a1dd-dbf9f6fdb878.jpg"}, {"title": "One dead and five injured after California Sikh temple shooting", "link": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss", "source": "BBC News", "pubDate": "2026-12-29 14:27:41", "desc": "Police say Sunday's incident appears to have been isolated and there is currently nothing to indicate the Sikh community was intentionally targeted.", "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/79ba/live/c453a850-0384-11f2-9b86-01c10af872fa.jpg"}, {"title": "How Canada is turning its cultural hits into a soft power play", "link": "https://www.bbc.co.uk/news/articles/ckwy99w40rrjo?at_medium=RSS&at_campaign=rss", "source": "BBC News", "pubDate": "2026-12-29 00:08:40", "desc": "From Heated Rivalry to You Can See Everything, Canadian storytellers ruled 2026, with the country using culture to assert its sovereignty.", "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c4ab/live/78c73a60-0356-11f2-b462-6bbda1ac84cb.jpg"}, {"title": "Trump says he will not sign bill that puts tight limits on AI chip exports", "link": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss", "source": "BBC News", "pubDate": "2026-12-28 08:29:23", "desc": "Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.", "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/200f/live/e2ddc060-0241-11f2-8b00-e3013bf1b2ff.jpg"}, {"title": "Mongolia enthrones 11-year-old boy as new spiritual leader, drawing China's criticism", "link": "https://www.npr.org/2026/12/29/g-s1-161551/mongolia-enthrones-11-year-old-boy-as-new-spiritual-leader-drawing-chinas-criticism", "source": "NPR", "pubDate": "2026-12-29 17:36:55", "desc": "The selection of leaders in Tibetan Buddhism is a closely contested political issue, with China on one side and the Dalai Lama on the other.", "thumb": ""}, {"title": "'Bigger than Barack Obama's election': Scholars reflect on Mississippi Senate race", "link": "https://www.npr.org/2026/12/29/nx-s1-6094020/bigger-than-barack-obamas-election-scholars-reflect-on-mississippi-senate-race", "source": "NPR", "pubDate": "2026-12-29 15:52:49", "desc": "Scholars and Mississippi natives Eddie Glaude Jr. and Kiese Laymon weigh in on the election of Scott Colom, the state's first Black U.S. senator in nearly 150 years. <em>Originally broadcast Nov. 2026.</em>", "thumb": ""}];
-const FALLBACK_AT="Dec 29, 2026, about 1:10 PM ET";
+const FALLBACK=[{"title": "Cuba live updates: US Ambassador Mike Waltz defends military action", "link": "https://abcnews.com/International/live-updates/cuba-strike-live-updates-trump-us-targeted-cuban/?id=139205514", "source": "ABC News", "pubDate": "Tue, 29 Dec 2026 12:56:06 -0500", "desc": "President Donald Trump said early Monday morning that the U.S. launched \"a precision strike against Cuba to eliminate its offensive drone and missile program.\"", "thumb": "https://s.abcnews.com/images/International/un-10-ap-gmh-261229_1798561919864_hpMain_4x3t_384.jpg"}, {"title": "5 dead, more than 570,000 without power in Northeast", "link": "https://abcnews.com/US/500000-power-northeast-california-braces-life-threatening-flooding/story?id=139230997", "source": "ABC News", "pubDate": "Tue, 29 Dec 2026 13:21:03 -0500", "desc": "More than 570,000 customers from Virginia to Maine remained without power early Tuesday as a nor'easter continued to spin over New England.", "thumb": "https://s.abcnews.com/images/US/weather-2-ht-gmh-2612228_1798479164893_hpMain_4x3t_384.jpg"}, {"title": "Russia and Ukraine set to swap 700 POWs as Kyiv braces for a major missile strike", "link": "https://abcnews.com/International/wireStory/russia-ukraine-set-swap-700-pows-kyiv-braces-139229104", "source": "ABC News", "pubDate": "Tue, 29 Dec 2026 07:02:25 -0500", "desc": "A Ukrainian official says that Russia and Ukraine are set to swap 700 prisoners of war this week", "thumb": "https://s.abcnews.com/images/International/wirestory_0623d819e8b66487020f87b498a89173_4x3_384.jpg"}, {"title": "WATCH:  Baby Fever: Animal Edition", "link": "https://abcnews.com/video/139241143/", "source": "ABC News", "pubDate": "Tue, 29 Dec 2026 13:19:26 -0500", "desc": "Move over, celebrities! There's a new crew stealing the spotlight, and they're covered in fur, fluff and a little bit of blubber.", "thumb": "https://s.abcnews.com/images/GMA/261229_gma3_popnews_hpMain_4x3_384.jpg"}, {"title": "Why Trump Ordered Strikes on Cuba", "link": "https://www.nytimes.com/video/us/100000011368192/why-trump-ordered-strikes-on-cuba.html", "source": "The New York Times", "pubDate": "Tue, 29 Dec 2026 17:26:38 +0000", "desc": "The U.S. government released images that may have been Cuban drones targeted in strikes ordered by President Trump. According to independent analysts, these drones did not pose an immediate security risk to the mainland ", "thumb": ""}, {"title": "U.S. Attack on Cuba Comes After Year of Economic Crisis and Blackouts", "link": "https://www.nytimes.com/2026/12/29/world/americas/cuba-strikes-blackouts-food-economy.html", "source": "The New York Times", "pubDate": "Tue, 29 Dec 2026 16:11:41 +0000", "desc": "For months before Monday\u2019s military strike, Cubans endured blackouts, food lines and soaring prices. Those hardships also represent a threat to the Cuban government\u2019s survival.", "thumb": "https://static01.nyt.com/images/2026/12/29/multimedia/29int-cuba-crisis-bqft/29int-cuba-crisis-bqft-mediumSquareAt3X.jpg"}, {"title": "Trump\u2019s Strike on Cuba Could Embolden China on Taiwan", "link": "https://www.nytimes.com/2026/12/29/world/asia/trump-cuba-taiwan-china.html", "source": "The New York Times", "pubDate": "Tue, 29 Dec 2026 16:47:55 +0000", "desc": "Xi Jinping could use President Trump\u2019s claim to dominance over the Western Hemisphere to assert Chinese power in Asia.", "thumb": "https://static01.nyt.com/images/2026/12/29/multimedia/29int-taiwan-cuba-01-hwvk/29int-taiwan-cuba-01-hwvk-mediumSquareAt3X.jpg"}, {"title": "How The New York Times Is Fact-Checking Trump on Cuba Strikes", "link": "https://www.nytimes.com/2026/12/29/insider/trump-cuba-strikes-fact-checking.html", "source": "The New York Times", "pubDate": "Tue, 29 Dec 2026 15:53:48 +0000", "desc": "Our reporters and visual investigations journalists are drawing on sources, photos, satellite imagery and other information to shed new light on the U.S. strikes in Cuba.", "thumb": "https://static01.nyt.com/images/2026/12/28/multimedia/29insider-cuba-facts-image/28int-cuba-live-promo630-hlbw-mediumSquareAt3X.jpg"}, {"title": "How Megaspeed Became a Conduit for Nvidia Chips to China", "link": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html", "source": "The New York Times", "pubDate": "Tue, 29 Dec 2026 16:48:41 +0000", "desc": "Internal documents show how the Megaspeed executive Alice Huang, with help from Mr. Huang and others, turned her obscure Singaporean company into a conduit for American A.I. chips to China.", "thumb": "https://static01.nyt.com/images/2026/12/29/business/29biz-jensen-alice-rise/29biz-jensen-alice-rise-mediumSquareAt3X.jpg"}, {"title": "Valero Alamo Bowl preview shows Houston vs. Oregon could be the best college football game today", "link": "https://www.foxnews.com/outkick-betting/valero-alamo-bowl-preview-houston-vs-oregon-best-college-football-game-today", "source": "Fox News", "pubDate": "Tue, 29 Dec 2026 13:12:50 -0500", "desc": "During the Valero Alamo Bowl, the Houston Cougars and Oregon Ducks turn to backup quarterbacks, and the writer backs the over 60.5 in a statement game.", "thumb": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/09/1200/675/dylan-raiola-oregon-ducks-usc-trojans.jpg?ve=1&tl=1"}, {"title": "Clemson Tigers favored in Pop-Tarts Bowl as Drew Mestemaker's absence reshapes the matchup", "link": "https://www.foxnews.com/outkick-betting/clemson-tigers-favored-pop-tarts-bowl-drew-mestemaker-absence-reshapes-matchup", "source": "Fox News", "pubDate": "Tue, 29 Dec 2026 13:00:34 -0500", "desc": "The Pop-Tarts Bowl betting preview breaks down why Oklahoma State&apos;s missing pieces and Bowl Games opt-outs leave the writer leaning Clemson at -2.5.", "thumb": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/11/1200/675/dabo-swinney-clemson-georgia-tech_001.jpg?ve=1&tl=1"}, {"title": "US warns tourists to avoid crowds in one country over homemade explosives risk", "link": "https://www.foxnews.com/travel/us-warns-tourists-avoid-crowds-country-homemade-explosives-risk", "source": "Fox News", "pubDate": "Tue, 29 Dec 2026 13:00:28 -0500", "desc": "In a new travel alert, the U.S. Embassy in Dhaka issued a security alert warning Americans in Bangladesh about cocktail explosives reported in areas frequented by foreigners.", "thumb": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/12/1200/675/BANGLADESH-TRAVEL-ADVISORY-GRENADE-SAFETY-1.jpg?ve=1&tl=1"}];
+const FALLBACK_AT="Dec 29, 2026, about 1:25 PM ET";
 let currentCat="Top Stories", currentItems=[], topIdx=0, topTimer=null;
 const cache={};
-try{Object.assign(cache,JSON.parse(localStorage.getItem("ns-cache-v1")||"{}"));}catch(e){}
+try{Object.assign(cache,JSON.parse(localStorage.getItem("ns-cache-v2")||"{}"));}catch(e){}
 
 function timeAgo(d){
-  const t=new Date(String(d).replace(" ","T")+"Z").getTime();
+  const t=Date.parse(d);
   if(!t)return"";
   const m=Math.max(0,Math.round((Date.now()-t)/60000));
   if(m<2)return"just now"; if(m<60)return m+" min ago";
@@ -334,17 +339,21 @@ function timeAgo(d){
 }
 const JUNK=/show schedule|sneak peek|how to watch|streaming on|episode schedule/i;
 async function fetchFeed(source,url){
-  const api="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(url);
-  let r=await fetch(api,{cache:"no-store"});
-  if(r.status===429){await sleep(5000);r=await fetch(api,{cache:"no-store"});}
+  const r=await fetch(url,{cache:"no-store"});
   if(!r.ok)throw new Error(r.status);
-  const d=await r.json();
-  if(d.status!=="ok"||!Array.isArray(d.items))throw new Error("feed");
-  return d.items.filter(it=>it.title&&it.link&&!JUNK.test(it.title)).map(it=>({
-    title:strip(it.title),link:it.link,source:source,pubDate:it.pubDate||"",
-    desc:strip(it.description||"").slice(0,240),
-    thumb:it.thumbnail||(it.enclosure&&it.enclosure.thumbnail)||""
-  }));
+  const xml=new DOMParser().parseFromString(await r.text(),"text/xml");
+  const pick=(el,tag)=>{const n=el.getElementsByTagName(tag)[0];return n?(n.textContent||"").trim():"";};
+  return [...xml.getElementsByTagName("item")].map(it=>{
+    let thumb="";
+    for(const tag of ["media:thumbnail","media:content","enclosure"]){
+      const n=it.getElementsByTagName(tag)[0];
+      if(n&&n.getAttribute("url")){thumb=n.getAttribute("url");break;}
+    }
+    if(!thumb){const m=pick(it,"description").match(/<img[^>]+src=["']([^"']+)/i);if(m)thumb=m[1];}
+    return {title:strip(pick(it,"title")),link:pick(it,"link"),source:source,
+      pubDate:pick(it,"pubDate")||pick(it,"dc:date"),
+      desc:strip(pick(it,"description")).slice(0,240),thumb:thumb};
+  }).filter(it=>it.title&&it.link&&!JUNK.test(it.title));
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function loadCategory(cat,force){
@@ -353,25 +362,22 @@ async function loadCategory(cat,force){
   const hit=cache[cat];
   if(!force&&hit&&Date.now()-hit.at<10*60*1000){renderNews(hit.items,hit.at,false);return;}
   $("#newsArea").innerHTML='<div class="status"><span class="spin"></span>Loading '+esc(cat)+' headlines…</div>';
-  let items=[],ok=0;
-  for(const [source,url] of FEEDS[cat]){
-    try{items=items.concat(await fetchFeed(source,url));ok++;}catch(e){}
-    await sleep(1300); /* stay under the feed service rate limit */
-  }
+  const settled=await Promise.allSettled(FEEDS[cat].map(([source,url])=>fetchFeed(source,url)));
+  let items=settled.flatMap(r=>r.status==="fulfilled"?r.value:[]);
   /* dedupe by title, newest first */
   const seen=new Set();
   items=items.filter(it=>{const k=it.title.toLowerCase().slice(0,80);if(seen.has(k))return false;seen.add(k);return true;});
-  items.sort((a,b)=>new Date(String(b.pubDate).replace(" ","T")+"Z")-new Date(String(a.pubDate).replace(" ","T")+"Z"));
+  items.sort((a,b)=>(Date.parse(b.pubDate)||0)-(Date.parse(a.pubDate)||0));
   items=items.slice(0,18);
   if(items.length){
     cache[cat]={at:Date.now(),items};
-    try{localStorage.setItem("ns-cache-v1",JSON.stringify(cache));}catch(e){}
+    try{localStorage.setItem("ns-cache-v2",JSON.stringify(cache));}catch(e){}
     renderNews(items,Date.now(),false);
   }else if(hit){renderNews(hit.items,hit.at,true);}
   else if(cat==="Top Stories"){renderNews(FALLBACK,0,true);}
   else{
     $("#updated").textContent="The headline feeds are busy right now — give it a few seconds and tap Try again.";
-    $("#newsArea").innerHTML='<div class="status">'+esc(cat)+' headlines could not load just now (the free feed service limits how fast stories can be pulled).<br><button class="btn red" style="margin-top:12px" onclick="loadCategory(currentCat,true)">↻ Try again</button></div>';
+    $("#newsArea").innerHTML='<div class="status">'+esc(cat)+' headlines could not load just now (a publisher feed did not answer).<br><button class="btn red" style="margin-top:12px" onclick="loadCategory(currentCat,true)">↻ Try again</button></div>';
   }
 }
 function renderNews(items,at,stale){
