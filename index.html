@@ -63,7 +63,7 @@ header{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,var(--n
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.09);color:#fff;border-radius:999px;padding:10px 15px;font-weight:800;font-size:14px;min-height:44px}
-.chip small{display:block;font-size:10px;letter-spacing:1.5px;color:#bcd0f5;font-weight:700}
+.chip small{display:block;font-size:10px;letter-spacing:1px;white-space:nowrap;color:#bcd0f5;font-weight:700}
 .chip.on{background:var(--red);border-color:var(--red)}
 .chip.on small{color:#ffd9df}
 /* side rail */
@@ -300,11 +300,11 @@ tickClock();setInterval(tickClock,1000);
 
 /* ---------- live channels (official YouTube live embeds) ---------- */
 const CHANNELS=[
- {name:"NBC News NOW",tag:"UNITED STATES",id:"UCeY0bbntWzzVIaj2z3QigXg",desc:"U.S. national news, live from NBC."},
- {name:"DW News",tag:"GERMANY • WORLD",id:"UCknLrEdhRCp1aegoMqRaCZg",desc:"Germany's English world news, live."},
- {name:"France 24 English",tag:"FRANCE • WORLD",id:"UCQfwfsi5VrQ8yKZ-UWmAEFg",desc:"International news from Paris, 24/7."},
+ {name:"NBC News NOW",tag:"USA",id:"UCeY0bbntWzzVIaj2z3QigXg",desc:"U.S. national news, live from NBC."},
+ {name:"DW News",tag:"GERMANY",id:"UCknLrEdhRCp1aegoMqRaCZg",desc:"Germany's English world news, live."},
+ {name:"France 24 English",tag:"FRANCE",id:"UCQfwfsi5VrQ8yKZ-UWmAEFg",desc:"International news from Paris, 24/7."},
  {name:"Al Jazeera English",tag:"GLOBAL",id:"UCNye-wNBqNL5ZzHSJj3l8Bg",desc:"Global news from Doha, live."},
- {name:"TRT World",tag:"TÜRKIYE • WORLD",id:"UC7fWeaHhqgM4Ry-RMpM2YYw",desc:"World news from Istanbul, live."}
+ {name:"TRT World",tag:"TÜRKIYE",id:"UC7fWeaHhqgM4Ry-RMpM2YYw",desc:"World news from Istanbul, live."}
 ];
 let chanIdx=0;
 function tune(i,scroll){
