@@ -367,7 +367,7 @@ const FALLBACK=[{"title": "Topiary Man of Pearl Alley in Columbus, Ohio", "link"
 const FALLBACK_AT="Dec 29, 2026, about 1:55 PM ET";
 let currentCat="Feel Good", currentItems=[], topIdx=0, topTimer=null;
 const cache={};
-try{Object.assign(cache,JSON.parse(localStorage.getItem("ns-cache-v7")||"{}"));}catch(e){}
+try{Object.assign(cache,JSON.parse(localStorage.getItem("ns-cache-v8")||"{}"));}catch(e){}
 
 function timeAgo(d){
   const t=Date.parse(d);
@@ -379,7 +379,7 @@ function timeAgo(d){
 }
 const JUNK=/show schedule|sneak peek|how to watch|streaming on|episode schedule/i;
 /* Calm filter: no politics, war, crime or doom in the reading feed. */
-const STRESS=/(trump|biden|mamdani|president|congress|senate|election|democrat|republican|politic|warfare|\bwar\b|attack|missile|bomb|killing|killed|\bkill\b|dead|death|died|murder|shoot|gunman|\bguns?\b|police|arrest|crime|court|lawsuit|\bsues?\b|suing|prison|detention|pepper spray|danger|brutal|minimum wage|scam|breach|cyber|nuclear|catastrophe|crisis|disaster|protest|riot|scandal|accused|guilty|verdict|deport|tariff|inflation|recession|layoff|shutdown|threat|outrage|slams|blasts|feud|recall|warning|\balert\b|flood|hurricane|earthquake|virus|cancer|injur|surgery|hospital|russia|ukraine|israel|gaza|\biran\b|hostage|terror|outbreak|evict|homeless|poverty|rent hike|new laws|sued|banned|military|anxious|anxiety|wildfire|firefight|child-safety|child safety|noise cameras|\bice\b)/i;
+const STRESS=/(trump|biden|mamdani|president|congress|senate|election|democrat|republican|politic|warfare|\bwar\b|attack|missile|bomb|killing|killed|\bkill\b|dead|death|died|murder|shoot|gunman|\bguns?\b|police|arrest|crime|court|lawsuit|\bsues?\b|suing|prison|detention|pepper spray|danger|brutal|minimum wage|scam|breach|cyber|nuclear|catastrophe|crisis|disaster|protest|riot|scandal|accused|guilty|verdict|deport|tariff|inflation|recession|layoff|shutdown|threat|outrage|slams|blasts|feud|recall|warning|\balert\b|flood|hurricane|earthquake|virus|cancer|injur|surgery|hospital|russia|ukraine|israel|gaza|\biran\b|hostage|terror|outbreak|evict|homeless|poverty|rent hike|new laws|sued|banned|military|anxious|anxiety|wildfire|firefight|child-safety|child safety|noise cameras|spyware|surveillance|compromised|\bice\b)/i;
 const calm=it=>!STRESS.test(it.title+" "+it.desc);
 async function fetchFeed(source,url){
   const r=await fetch(url,{cache:"no-store"});
@@ -421,7 +421,7 @@ async function loadCategory(cat,force){
   items=mixed.slice(0,18);
   if(items.length){
     cache[cat]={at:Date.now(),items};
-    try{localStorage.setItem("ns-cache-v7",JSON.stringify(cache));}catch(e){}
+    try{localStorage.setItem("ns-cache-v8",JSON.stringify(cache));}catch(e){}
     renderNews(items,Date.now(),false);
   }else if(hit){renderNews(hit.items,hit.at,true);}
   else if(cat==="Feel Good"){renderNews(FALLBACK,0,true);}
