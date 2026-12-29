@@ -254,7 +254,7 @@ body{-webkit-text-size-adjust:100%}
     </form>
     <div class="tabs" id="quickSearch" aria-label="Quick searches"></div>
     <div id="newsArea"><div class="status"><span class="spin"></span>Loading calm, feel-good reads…</div></div>
-    <p class="updated" style="margin-top:12px">No politics, no doom — every story links straight to its publisher and refreshes every 10 minutes.</p>
+    <p class="updated" style="margin-top:12px">No politics, no doom — plus a Not Covered Anywhere tab: hidden places, odd history and discoveries the big channels skip. Every story links to its publisher.</p>
   </section>
 
   <section class="block wrap" id="weather">
@@ -336,6 +336,11 @@ const FEEDS={
    ["Atlas Obscura","https://www.atlasobscura.com/feeds/latest"],
    ["ABC News","https://abcnews.go.com/abcnews/entertainmentheadlines"],
    ["Fox News","https://moxie.foxnews.com/google-publisher/lifestyle.xml"]],
+ "Not Covered Anywhere":[
+   ["Atlas Obscura","https://www.atlasobscura.com/feeds/latest"],
+   ["Open Culture","https://www.openculture.com/feed"],
+   ["Boing Boing","https://boingboing.net/feed"],
+   ["Quanta Magazine","https://www.quantamagazine.org/feed/"]],
  "NYC":[
    ["The New York Times","https://rss.nytimes.com/services/xml/rss/nyt/NYRegion.xml"],
    ["Atlas Obscura","https://www.atlasobscura.com/feeds/latest"],
@@ -362,7 +367,7 @@ const FALLBACK=[{"title": "Topiary Man of Pearl Alley in Columbus, Ohio", "link"
 const FALLBACK_AT="Dec 29, 2026, about 1:55 PM ET";
 let currentCat="Feel Good", currentItems=[], topIdx=0, topTimer=null;
 const cache={};
-try{Object.assign(cache,JSON.parse(localStorage.getItem("ns-cache-v6")||"{}"));}catch(e){}
+try{Object.assign(cache,JSON.parse(localStorage.getItem("ns-cache-v7")||"{}"));}catch(e){}
 
 function timeAgo(d){
   const t=Date.parse(d);
@@ -416,7 +421,7 @@ async function loadCategory(cat,force){
   items=mixed.slice(0,18);
   if(items.length){
     cache[cat]={at:Date.now(),items};
-    try{localStorage.setItem("ns-cache-v6",JSON.stringify(cache));}catch(e){}
+    try{localStorage.setItem("ns-cache-v7",JSON.stringify(cache));}catch(e){}
     renderNews(items,Date.now(),false);
   }else if(hit){renderNews(hit.items,hit.at,true);}
   else if(cat==="Feel Good"){renderNews(FALLBACK,0,true);}
