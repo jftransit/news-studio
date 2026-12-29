@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07142e">
+<meta name="description" content="NEWS STUDIO — live official news streams, real headlines with sources, breaking ticker and weather.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="News Studio">
+<title>NEWS STUDIO — Live News, Headlines & Weather</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23d90429'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--navy:#07142e;--navy2:#0b2050;--blue:#1450c8;--red:#d90429;--red2:#ff2e4d;--gold:#ffc400;--ink:#0d1526;--mut:#5b6b86;--bg:#eef2f8;--card:#fff;--line:#dbe4f2;--ok:#0a9d58}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 14px}
+/* header */
+header{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,var(--navy),var(--navy2) 60%,#123a8f);color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.hbar{display:flex;align-items:center;gap:12px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.logo-badge{background:var(--red);color:#fff;font-weight:900;font-size:26px;line-height:1;padding:9px 11px;border-radius:9px;letter-spacing:-1px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.logo-text{line-height:.95}
+.logo-text b{font-size:24px;letter-spacing:.5px}
+.logo-text b span{color:var(--gold)}
+.logo-text small{display:block;font-size:10px;letter-spacing:3px;color:#bcd0f5;font-weight:700;margin-top:3px}
+.hright{margin-left:auto;display:flex;align-items:center;gap:10px;text-align:right}
+.livepill{display:inline-flex;align-items:center;gap:7px;background:var(--red);padding:7px 12px;border-radius:999px;font-weight:900;font-size:13px;letter-spacing:1px}
+.dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.clock{font-weight:800;font-size:15px;white-space:nowrap}
+.clock small{display:block;color:#bcd0f5;font-weight:600;font-size:11px}
+.hweather{font-weight:800;white-space:nowrap;background:rgba(255,255,255,.12);padding:8px 11px;border-radius:10px;font-size:14px}
+/* ticker */
+.ticker{background:#fff;border-bottom:3px solid var(--red);display:flex;align-items:stretch;overflow:hidden}
+.ticker-label{background:var(--red);color:#fff;font-weight:900;letter-spacing:1px;padding:9px 14px;display:flex;align-items:center;white-space:nowrap;font-size:13px;z-index:2}
+.ticker-view{overflow:hidden;flex:1;display:flex;align-items:center}
+.ticker-track{display:inline-flex;gap:0;white-space:nowrap;animation:tick 90s linear infinite;will-change:transform}
+.ticker:hover .ticker-track,.ticker:active .ticker-track{animation-play-state:paused}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-track a{text-decoration:none;font-weight:700;font-size:14px;padding:9px 6px}
+.ticker-track a:hover{color:var(--red)}
+.ticker-track .sep{color:var(--red);font-weight:900;padding:9px 10px}
+.ticker-track .src{color:var(--mut);font-weight:600;font-size:12px}
+/* hero */
+.hero{background:radial-gradient(900px 420px at 15% -10%,#1d4fb8,transparent 60%),linear-gradient(180deg,var(--navy),#0a1c44);color:#fff;padding:18px 0 22px}
+.hero-grid{display:grid;grid-template-columns:1.75fr 1fr;gap:16px;align-items:start}
+.onair{display:flex;align-items:center;gap:10px;margin:2px 0 10px;flex-wrap:wrap}
+.onair h1{font-size:20px;margin:0;letter-spacing:.3px}
+.onair .chan-name{color:var(--gold);font-weight:900}
+.player{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 14px 36px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:800;background:#fff;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;gap:7px;font-size:14px;min-height:44px}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn:active{transform:scale(.98)}
+.note{color:#bcd0f5;font-size:13px;margin:9px 2px 0;line-height:1.45}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.09);color:#fff;border-radius:999px;padding:10px 15px;font-weight:800;font-size:14px;min-height:44px}
+.chip small{display:block;font-size:10px;letter-spacing:1.5px;color:#bcd0f5;font-weight:700}
+.chip.on{background:var(--red);border-color:var(--red)}
+.chip.on small{color:#ffd9df}
+/* side rail */
+.rail{display:grid;gap:14px}
+.panel{background:#fff;color:var(--ink);border-radius:14px;padding:16px;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.panel h2{margin:0 0 10px;font-size:13px;letter-spacing:2px;color:var(--red)}
+.topstory a{text-decoration:none}
+.topstory .kicker{font-size:11px;font-weight:900;letter-spacing:1.5px;color:var(--blue)}
+.topstory h3{margin:6px 0 8px;font-size:23px;line-height:1.18}
+.topstory p{margin:0;color:var(--mut);line-height:1.5;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{margin-top:10px;font-size:12px;color:var(--mut);font-weight:700}
+.progress{height:4px;background:var(--line);border-radius:99px;margin-top:14px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--red)}
+.dots{display:flex;gap:6px;margin-top:10px}
+.dots button{width:26px;height:26px;border-radius:50%;border:0;background:var(--line);font-size:11px;font-weight:800;color:var(--mut)}
+.dots button.on{background:var(--navy);color:#fff}
+.wx-now{display:flex;align-items:center;gap:14px}
+.wx-icon{font-size:46px;line-height:1}
+.wx-temp{font-size:42px;font-weight:900;line-height:1}
+.wx-sub{color:var(--mut);font-weight:700;font-size:13px;margin-top:4px;line-height:1.4}
+.wx-days{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:14px;text-align:center}
+.wx-days div{background:var(--bg);border-radius:10px;padding:9px 2px}
+.wx-days b{display:block;font-size:12px}
+.wx-days .i{font-size:20px;margin:4px 0}
+.wx-days span{font-size:12px;color:var(--mut);font-weight:700}
+/* sections */
+section.block{padding:22px 0 6px}
+.sec-head{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sec-head h2{margin:0;font-size:28px;letter-spacing:-.5px}
+.sec-head h2 span{color:var(--red)}
+.updated{color:var(--mut);font-weight:700;font-size:13px}
+.spacer{flex:1}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:10px 18px;font-weight:900;min-height:44px}
+.tab.on{background:var(--navy);color:#fff}
+.search{display:flex;gap:8px;margin:2px 0 14px}
+.search input{flex:1;min-width:0;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;background:#fff}
+.search button{border:0;background:var(--red);color:#fff;border-radius:12px;padding:0 18px;font-weight:900;min-height:48px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(7,20,46,.14)}
+.card a{text-decoration:none;display:flex;flex-direction:column;height:100%}
+.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,var(--navy2),var(--blue));position:relative;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;letter-spacing:2px;font-size:15px;padding:14px;text-align:center}
+.src-badge{position:absolute;left:10px;bottom:10px;background:var(--red);color:#fff;font-size:11px;font-weight:900;letter-spacing:1px;padding:5px 9px;border-radius:6px}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:18px;line-height:1.28}
+.card p{margin:0;color:var(--mut);font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{margin-top:auto}
+.read{color:var(--red);font-weight:900;font-size:13px}
+.status{background:#fff;border:1px dashed #b9c8e2;border-radius:14px;padding:22px;text-align:center;color:var(--mut);font-weight:700;line-height:1.6}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* weather cities */
+.cities{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.cities::-webkit-scrollbar{display:none}
+.city{flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:900;min-height:44px}
+.city.on{border-color:var(--red);color:var(--red)}
+.wx-big{background:linear-gradient(135deg,var(--navy),#16409e);color:#fff;border-radius:16px;padding:20px;display:grid;grid-template-columns:1fr 1.4fr;gap:18px;align-items:center}
+.wx-big .wx-days div{background:rgba(255,255,255,.13)}
+.wx-big .wx-days span{color:#cfe0ff}
+.wx-big .wx-sub{color:#cfe0ff}
+/* lineup */
+.lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lineup button{text-align:left;background:var(--navy);color:#fff;border:0;border-radius:14px;padding:16px;min-height:92px}
+.lineup b{font-size:18px;display:block}
+.lineup span{color:#bcd0f5;font-size:13px;font-weight:700;line-height:1.45;display:block;margin-top:5px}
+.lineup .live-tag{color:#fff;background:var(--red);display:inline-block;padding:3px 8px;border-radius:5px;font-size:11px;letter-spacing:1px;margin-bottom:8px}
+footer{background:var(--navy);color:#cfe0ff;margin-top:34px;padding:26px 0 40px;line-height:1.65;font-size:14px}
+footer b{color:#fff}
+footer a{color:var(--gold);font-weight:700}
+.install{background:#fff;border-radius:14px;padding:16px;border:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.install p{margin:0;color:var(--mut);line-height:1.5;flex:1;min-width:220px}
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .lineup{grid-template-columns:repeat(2,1fr)}
+ .hweather{display:none}
+}
+@media(max-width:560px){
+ .wrap{padding:0 10px}
+ .logo-text b{font-size:19px}.logo-badge{font-size:21px;padding:8px 9px}
+ .clock{font-size:13px}.livepill{padding:6px 9px;font-size:11px}
+ .grid{grid-template-columns:1fr}
+ .lineup{grid-template-columns:1fr}
+ .wx-big{grid-template-columns:1fr}
+ .sec-head h2{font-size:24px}
+ .topstory h3{font-size:21px}
+ .ticker-label{padding:9px 10px}
+}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation-duration:200s}.dot{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="#top" aria-label="News Studio home">
+      <span class="logo-badge">N</span>
+      <span class="logo-text"><b>NEWS <span>STUDIO</span></b><small>LIVE • HEADLINES • WEATHER</small></span>
+    </a>
+    <div class="hright">
+      <span class="hweather" id="hWeather">NYC --°</span>
+      <span class="clock"><span id="clock">--:--</span><small id="dateline">Loading date…</small></span>
+      <span class="livepill"><span class="dot"></span>LIVE</span>
+    </div>
+  </div>
+  <div class="ticker" aria-label="Breaking headlines ticker">
+    <div class="ticker-label">⚡ BREAKING</div>
+    <div class="ticker-view"><div class="ticker-track" id="ticker"><a href="#headlines">Loading the latest real headlines…</a></div></div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="onair"><span class="livepill"><span class="dot"></span>ON AIR</span><h1>Now showing: <span class="chan-name" id="chanName">NBC News NOW</span></h1></div>
+          <div class="player" id="playerBox">
+            <iframe id="player" title="Live news stream" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="chips" id="chips" role="tablist" aria-label="Live news channels"></div>
+          <div class="player-bar">
+            <button class="btn red" id="fsBtn" type="button">⛶ Full screen</button>
+            <a class="btn ghost" id="watchLink" href="#" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            <button class="btn ghost" id="nextChan" type="button">Next channel →</button>
+          </div>
+          <p class="note">Official broadcaster streams, embedded from their own YouTube channels — nothing pirated. Streams start muted (browser rule); tap the player speaker for sound. If a channel shows unavailable in your area, tap Next channel.</p>
+        </div>
+        <aside class="rail">
+          <div class="panel topstory">
+            <h2>★ TOP STORY</h2>
+            <div id="topStory"><p><span class="spin"></span>Loading top headlines…</p></div>
+            <div class="progress"><i id="topProg"></i></div>
+            <div class="dots" id="topDots"></div>
+          </div>
+          <div class="panel">
+            <h2>☀ WEATHER — <span id="wxCityName">NEW YORK</span></h2>
+            <div id="wxMini"><p style="color:var(--mut);font-weight:700"><span class="spin"></span>Loading weather…</p></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <section class="block wrap" id="headlines">
+    <div class="sec-head">
+      <h2>Latest <span>Headlines</span></h2>
+      <span class="updated" id="updated">Updating…</span>
+      <span class="spacer"></span>
+      <button class="btn" id="refreshBtn" type="button" style="border:2px solid var(--navy)">↻ Refresh</button>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <form class="search" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Search these headlines… (try: Cuba, Knicks, storm)" aria-label="Search headlines">
+      <button type="submit">Search</button>
+    </form>
+    <div id="newsArea"><div class="status"><span class="spin"></span>Loading real headlines from BBC, NPR, CBS and more…</div></div>
+    <p class="updated" style="margin-top:12px">Every headline links straight to the publisher who reported it. Headlines auto-refresh every 10 minutes.</p>
+  </section>
+
+  <section class="block wrap" id="weather">
+    <div class="sec-head"><h2>Weather <span>Center</span></h2><span class="updated">Live forecast • Open-Meteo</span></div>
+    <div class="cities" id="cities"></div>
+    <div class="wx-big" id="wxBig"><p><span class="spin"></span>Loading forecast…</p></div>
+  </section>
+
+  <section class="block wrap">
+    <div class="sec-head"><h2>Live <span>Lineup</span></h2><span class="updated">Tap a channel to tune in</span></div>
+    <div class="lineup" id="lineup"></div>
+  </section>
+
+  <section class="block wrap">
+    <div class="install">
+      <div style="font-size:34px">📱</div>
+      <p><b style="color:var(--ink)">Put News Studio on your home screen.</b><br>On iPhone: tap Share, then “Add to Home Screen.” On Android: tap the browser menu, then “Install app” / “Add to Home screen.” It opens full-screen like a TV app.</p>
+      <button class="btn red" id="installBtn" type="button" hidden>Install app</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>NEWS STUDIO</b> — your own news channel: live official streams, a breaking ticker, real headlines and weather, updating all day.</p>
+    <p><b>Sources:</b> headlines from BBC News, NPR, CBS News, The Guardian, Al Jazeera and ESPN publisher feeds — every story links to its source. Live video is embedded from each broadcaster’s official YouTube channel (NBC News, Sky News, DW News, France 24, Al Jazeera English, TRT World). Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. All headlines, video and images belong to their publishers; availability can vary by country.</p>
+    <p id="footUpdated"></p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const strip=s=>{const d=document.createElement("div");d.innerHTML=s||"";return (d.textContent||"").trim();};
+
+/* ---------- clock (Eastern) ---------- */
+function tickClock(){
+  const now=new Date();
+  $("#clock").textContent=now.toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit",second:"2-digit"})+" ET";
+  $("#dateline").textContent=now.toLocaleDateString("en-US",{timeZone:"America/New_York",weekday:"long",month:"long",day:"numeric",year:"numeric"});
+}
+tickClock();setInterval(tickClock,1000);
+
+/* ---------- live channels (official YouTube live embeds) ---------- */
+const CHANNELS=[
+ {name:"NBC News NOW",tag:"UNITED STATES",id:"UCeY0bbntWzzVIaj2z3QigXg",desc:"U.S. national news, live from NBC."},
+ {name:"Sky News",tag:"UNITED KINGDOM",id:"UCoMdktPbSTixAyNGwb-UYkQ",desc:"Britain's 24/7 news channel, live."},
+ {name:"DW News",tag:"GERMANY • WORLD",id:"UCknLrEdhRCp1aegoMqRaCZg",desc:"Germany's English world news, live."},
+ {name:"France 24 English",tag:"FRANCE • WORLD",id:"UCQfwfsi5VrQ8yKZ-UWmAEFg",desc:"International news from Paris, 24/7."},
+ {name:"Al Jazeera English",tag:"GLOBAL",id:"UCNye-wNBqNL5ZzHSJj3l8Bg",desc:"Global news from Doha, live."},
+ {name:"TRT World",tag:"TÜRKIYE • WORLD",id:"UC7fWeaHhqgM4Ry-RMpM2YYw",desc:"World news from Istanbul, live."}
+];
+let chanIdx=0;
+function tune(i,scroll){
+  chanIdx=(i+CHANNELS.length)%CHANNELS.length;
+  const c=CHANNELS[chanIdx];
+  $("#player").src="https://www.youtube-nocookie.com/embed/live_stream?channel="+c.id+"&autoplay=1&mute=1&rel=0&playsinline=1";
+  $("#chanName").textContent=c.name;
+  $("#watchLink").href="https://www.youtube.com/channel/"+c.id+"/live";
+  document.querySelectorAll(".chip").forEach((el,j)=>el.classList.toggle("on",j===chanIdx));
+  if(scroll)window.scrollTo({top:0,behavior:"smooth"});
+}
+$("#chips").innerHTML=CHANNELS.map((c,i)=>'<button type="button" class="chip" data-i="'+i+'"><small>'+esc(c.tag)+'</small>'+esc(c.name)+'</button>').join("");
+$("#lineup").innerHTML=CHANNELS.map((c,i)=>'<button type="button" data-i="'+i+'"><span class="live-tag">● LIVE</span><b>'+esc(c.name)+'</b><span>'+esc(c.tag)+' — '+esc(c.desc)+'</span></button>').join("");
+document.querySelectorAll("#chips .chip,#lineup button").forEach(b=>b.addEventListener("click",()=>tune(+b.dataset.i,true)));
+$("#nextChan").addEventListener("click",()=>tune(chanIdx+1,false));
+$("#fsBtn").addEventListener("click",()=>{
+  const box=$("#playerBox");
+  if(box.requestFullscreen)box.requestFullscreen();
+  else if($("#player").requestFullscreen)$("#player").requestFullscreen();
+});
+tune(0,false);
+
+/* ---------- headlines ---------- */
+const FEEDS={
+ "Top Stories":[
+   ["BBC News","https://feeds.bbci.co.uk/news/rss.xml"],
+   ["NPR","https://feeds.npr.org/1001/rss.xml"],
+   ["CBS News","https://www.cbsnews.com/latest/rss/main"]],
+ "U.S.":[
+   ["BBC News","https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml"],
+   ["The Guardian","https://www.theguardian.com/us-news/rss"],
+   ["NPR","https://feeds.npr.org/1003/rss.xml"]],
+ "World":[
+   ["BBC News","https://feeds.bbci.co.uk/news/world/rss.xml"],
+   ["Al Jazeera","https://www.aljazeera.com/xml/rss/all.xml"],
+   ["The Guardian","https://www.theguardian.com/world/rss"]],
+ "Business":[
+   ["BBC News","https://feeds.bbci.co.uk/news/business/rss.xml"],
+   ["NPR","https://feeds.npr.org/1006/rss.xml"]],
+ "Sports":[
+   ["BBC Sport","https://feeds.bbci.co.uk/sport/rss.xml"],
+   ["ESPN","https://www.espn.com/espn/rss/news"]]
+};
+/* Real snapshot taken at build time — only shown if live feeds can't load, and labeled as such. */
+const FALLBACK=[{"title": "UN Security Council to hold meeting today after Cuba strikes", "link": "https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/", "source": "CBS News", "pubDate": "2026-12-29 12:10:48", "desc": "President Trump announced Monday that predawn military airstrikes had been launched in Cuba, destroying a military facility and a naval shipyard.", "thumb": ""}, {"title": "New details emerge after woman killed by Oregon police officer", "link": "https://www.cbsnews.com/news/katie-timmernan-shot-killed-oregon-police-officer-unarmed-investigators-say/", "source": "CBS News", "pubDate": "2026-12-29 11:54:18", "desc": "Katie Timmerman, who was shot and killed by a police officer outside a grocery store in rural Oregon, was unarmed, according to state investigators.", "thumb": ""}, {"title": "British couple jailed in Iran plead for release in letter", "link": "https://www.cbsnews.com/news/iran-british-couple-jailed-plead-release-craig-lindsay-foreman/", "source": "CBS News", "pubDate": "2026-12-29 11:34:32", "desc": "Lindsay and Craig Foreman, who have been in jail in Iran for two years, have urged for help in being released from the notorious Evin prison.", "thumb": ""}, {"title": "Maps show where nor'easter could cause holiday travel headache", "link": "https://www.cbsnews.com/news/potential-noreaster-holiday-travel-atmospheric-river-storms/", "source": "CBS News", "pubDate": "2026-12-29 10:43:42", "desc": "At least three people have been killed by downed trees in the mid-Atlantic and Northeast.", "thumb": ""}, {"title": "Watch: People elated and dancing in Miami's Little Havana", "link": "https://www.bbc.co.uk/news/videos/ck5yy00gl0r1o?at_medium=RSS&at_campaign=rss", "source": "BBC News", "pubDate": "2026-12-29 08:06:39", "desc": "BBC correspondent Samira Hussain reported from Miami's Little Havana as people celebrated the US launching strikes on Cuba.", "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8a42/live/986497b0-0346-11f2-83aa-1be806eb3ef7.jpg"}, {"title": "'Huge disappointment' or 'very hopeful': How Americans feel about Cuba strikes", "link": "https://www.bbc.co.uk/news/articles/cwj33e3vxmglo?at_medium=RSS&at_campaign=rss", "source": "BBC News", "pubDate": "2026-12-29 15:03:20", "desc": "While some Americans have welcomed the military action, others worry about the potential for involvement in another conflict.", "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/14d0/live/829f7f80-0373-11f2-b462-6bbda1ac84cb.jpg"}, {"title": "Democrats push war powers measure after Trump's strikes on Cuba", "link": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss", "source": "BBC News", "pubDate": "2026-12-29 01:41:10", "desc": "Top Democrats say they are unsatisfied with the Trump administration's justification for the strikes and threatened to curb military funding.", "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e046/live/4a9dc1c0-0326-11f2-a1dd-dbf9f6fdb878.jpg"}, {"title": "One dead and five injured after California Sikh temple shooting", "link": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss", "source": "BBC News", "pubDate": "2026-12-29 14:27:41", "desc": "Police say Sunday's incident appears to have been isolated and there is currently nothing to indicate the Sikh community was intentionally targeted.", "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/79ba/live/c453a850-0384-11f2-9b86-01c10af872fa.jpg"}, {"title": "How Canada is turning its cultural hits into a soft power play", "link": "https://www.bbc.co.uk/news/articles/ckwy99w40rrjo?at_medium=RSS&at_campaign=rss", "source": "BBC News", "pubDate": "2026-12-29 00:08:40", "desc": "From Heated Rivalry to You Can See Everything, Canadian storytellers ruled 2026, with the country using culture to assert its sovereignty.", "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c4ab/live/78c73a60-0356-11f2-b462-6bbda1ac84cb.jpg"}, {"title": "Trump says he will not sign bill that puts tight limits on AI chip exports", "link": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss", "source": "BBC News", "pubDate": "2026-12-28 08:29:23", "desc": "Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.", "thumb": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/200f/live/e2ddc060-0241-11f2-8b00-e3013bf1b2ff.jpg"}, {"title": "Mongolia enthrones 11-year-old boy as new spiritual leader, drawing China's criticism", "link": "https://www.npr.org/2026/12/29/g-s1-161551/mongolia-enthrones-11-year-old-boy-as-new-spiritual-leader-drawing-chinas-criticism", "source": "NPR", "pubDate": "2026-12-29 17:36:55", "desc": "The selection of leaders in Tibetan Buddhism is a closely contested political issue, with China on one side and the Dalai Lama on the other.", "thumb": ""}, {"title": "'Bigger than Barack Obama's election': Scholars reflect on Mississippi Senate race", "link": "https://www.npr.org/2026/12/29/nx-s1-6094020/bigger-than-barack-obamas-election-scholars-reflect-on-mississippi-senate-race", "source": "NPR", "pubDate": "2026-12-29 15:52:49", "desc": "Scholars and Mississippi natives Eddie Glaude Jr. and Kiese Laymon weigh in on the election of Scott Colom, the state's first Black U.S. senator in nearly 150 years. <em>Originally broadcast Nov. 2026.</em>", "thumb": ""}];
+const FALLBACK_AT="Dec 29, 2026, about 1:10 PM ET";
+let currentCat="Top Stories", currentItems=[], topIdx=0, topTimer=null;
+const cache={};
+try{Object.assign(cache,JSON.parse(localStorage.getItem("ns-cache-v1")||"{}"));}catch(e){}
+
+function timeAgo(d){
+  const t=new Date(String(d).replace(" ","T")+"Z").getTime();
+  if(!t)return"";
+  const m=Math.max(0,Math.round((Date.now()-t)/60000));
+  if(m<2)return"just now"; if(m<60)return m+" min ago";
+  const h=Math.round(m/60); if(h<24)return h+(h===1?" hour ago":" hours ago");
+  const dd=Math.round(h/24); return dd+(dd===1?" day ago":" days ago");
+}
+const JUNK=/show schedule|sneak peek|how to watch|streaming on|episode schedule/i;
+async function fetchFeed(source,url){
+  const api="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(url);
+  const r=await fetch(api,{cache:"no-store"});
+  if(!r.ok)throw new Error(r.status);
+  const d=await r.json();
+  if(d.status!=="ok"||!Array.isArray(d.items))throw new Error("feed");
+  return d.items.filter(it=>it.title&&it.link&&!JUNK.test(it.title)).map(it=>({
+    title:strip(it.title),link:it.link,source:source,pubDate:it.pubDate||"",
+    desc:strip(it.description||"").slice(0,240),
+    thumb:it.thumbnail||(it.enclosure&&it.enclosure.thumbnail)||""
+  }));
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function loadCategory(cat,force){
+  currentCat=cat;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.cat===cat));
+  const hit=cache[cat];
+  if(!force&&hit&&Date.now()-hit.at<10*60*1000){renderNews(hit.items,hit.at,false);return;}
+  $("#newsArea").innerHTML='<div class="status"><span class="spin"></span>Loading '+esc(cat)+' headlines…</div>';
+  let items=[],ok=0;
+  for(const [source,url] of FEEDS[cat]){
+    try{items=items.concat(await fetchFeed(source,url));ok++;}catch(e){}
+    await sleep(650); /* stay under the feed service rate limit */
+  }
+  /* dedupe by title, newest first */
+  const seen=new Set();
+  items=items.filter(it=>{const k=it.title.toLowerCase().slice(0,80);if(seen.has(k))return false;seen.add(k);return true;});
+  items.sort((a,b)=>new Date(String(b.pubDate).replace(" ","T")+"Z")-new Date(String(a.pubDate).replace(" ","T")+"Z"));
+  items=items.slice(0,18);
+  if(items.length){
+    cache[cat]={at:Date.now(),items};
+    try{localStorage.setItem("ns-cache-v1",JSON.stringify(cache));}catch(e){}
+    renderNews(items,Date.now(),false);
+  }else if(hit){renderNews(hit.items,hit.at,true);}
+  else{renderNews(FALLBACK,0,true);}
+}
+function renderNews(items,at,stale){
+  currentItems=items;
+  const when=at?new Date(at).toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"})+" ET":"";
+  $("#updated").textContent=stale
+    ?(at?"Live feeds are busy — showing headlines from "+when:"Live feeds are busy — showing the "+FALLBACK_AT+" snapshot")
+    :"Updated "+when+" • tap any story to read it at the source";
+  $("#footUpdated").textContent="Headlines last updated "+(when||FALLBACK_AT)+".";
+  drawCards(items);
+  buildTicker(items);
+  startTopStory(items.slice(0,5));
+}
+function drawCards(items){
+  if(!items.length){$("#newsArea").innerHTML='<div class="status">No headlines match that search.<br><button class="btn red" style="margin-top:10px" onclick="document.querySelector(\'#searchInput\').value=\'\';loadCategory(currentCat,true)">Show all headlines</button></div>';return;}
+  $("#newsArea").innerHTML='<div class="grid">'+items.map(it=>
+    '<article class="card"><a href="'+esc(it.link)+'" target="_blank" rel="noopener">'+
+    '<div class="thumb">'+(it.thumb?'<img loading="lazy" src="'+esc(it.thumb)+'" alt="" onerror="this.remove()">':'<div class="fallback">'+esc(it.source.toUpperCase())+'</div>')+
+    '<span class="src-badge">'+esc(it.source.toUpperCase())+'</span></div>'+
+    '<div class="card-body"><h3>'+esc(it.title)+'</h3>'+
+    (it.desc?'<p>'+esc(it.desc)+'</p>':'')+
+    '<div class="meta">'+esc(it.source)+(timeAgo(it.pubDate)?' • '+timeAgo(it.pubDate):'')+' &nbsp;<span class="read">Read at source ↗</span></div>'+
+    '</div></a></article>').join("")+"</div>";
+}
+function buildTicker(items){
+  const list=items.slice(0,12);
+  if(!list.length)return;
+  const one=list.map(it=>'<a href="'+esc(it.link)+'" target="_blank" rel="noopener">'+esc(it.title)+' <span class="src">— '+esc(it.source)+'</span></a><span class="sep">◆</span>').join("");
+  const track=$("#ticker");
+  track.innerHTML=one+one; /* duplicated for a seamless loop */
+  track.style.animationDuration=Math.max(45,list.length*9)+"s";
+}
+function startTopStory(items){
+  clearInterval(topTimer);topIdx=0;
+  const dots=$("#topDots");
+  dots.innerHTML=items.map((_,i)=>'<button type="button" data-i="'+i+'" aria-label="Top story '+(i+1)+'">'+(i+1)+'</button>').join("");
+  dots.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{showTop(items,+b.dataset.i);restartTop(items);}));
+  showTop(items,0);restartTop(items);
+}
+function showTop(items,i){
+  if(!items.length)return;
+  topIdx=(i+items.length)%items.length;
+  const it=items[topIdx];
+  $("#topStory").innerHTML='<a href="'+esc(it.link)+'" target="_blank" rel="noopener"><div class="kicker">'+esc(currentCat.toUpperCase())+' • '+esc(it.source.toUpperCase())+'</div><h3>'+esc(it.title)+'</h3>'+(it.desc?'<p>'+esc(it.desc)+'</p>':'')+'<div class="meta">'+esc(it.source)+(timeAgo(it.pubDate)?' • '+timeAgo(it.pubDate):'')+' • <span class="read">Read at source ↗</span></div></a>';
+  document.querySelectorAll("#topDots button").forEach((b,j)=>b.classList.toggle("on",j===topIdx));
+  const bar=$("#topProg");bar.style.transition="none";bar.style.width="0";
+  requestAnimationFrame(()=>{bar.style.transition="width 8s linear";bar.style.width="100%";});
+}
+function restartTop(items){clearInterval(topTimer);topTimer=setInterval(()=>showTop(items,topIdx+1),8000);}
+
+$("#tabs").innerHTML=Object.keys(FEEDS).map(c=>'<button type="button" class="tab" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join("");
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>loadCategory(t.dataset.cat,false)));
+$("#refreshBtn").addEventListener("click",()=>loadCategory(currentCat,true));
+$("#searchForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const q=$("#searchInput").value.trim().toLowerCase();
+  if(!q){drawCards(currentItems);return;}
+  drawCards(currentItems.filter(it=>(it.title+" "+it.desc+" "+it.source).toLowerCase().includes(q)));
+});
+loadCategory("Top Stories",false);
+setInterval(()=>loadCategory(currentCat,true),10*60*1000);
+
+/* ---------- weather (Open-Meteo, no key) ---------- */
+const CITIES=[
+ {name:"New York",lat:40.7128,lon:-74.006,tz:"America/New_York"},
+ {name:"Houston",lat:29.7604,lon:-95.3698,tz:"America/Chicago"},
+ {name:"Chicago",lat:41.8781,lon:-87.6298,tz:"America/Chicago"},
+ {name:"Los Angeles",lat:34.0522,lon:-118.2437,tz:"America/Los_Angeles"},
+ {name:"Miami",lat:25.7617,lon:-80.1918,tz:"America/New_York"},
+ {name:"London",lat:51.5074,lon:-0.1278,tz:"Europe/London"}
+];
+const WMO={0:["☀️","Clear"],1:["🌤️","Mostly clear"],2:["⛅","Partly cloudy"],3:["☁️","Overcast"],45:["🌫️","Fog"],48:["🌫️","Fog"],51:["🌦️","Light drizzle"],53:["🌦️","Drizzle"],55:["🌦️","Drizzle"],56:["🌧️","Freezing drizzle"],57:["🌧️","Freezing drizzle"],61:["🌧️","Light rain"],63:["🌧️","Rain"],65:["🌧️","Heavy rain"],66:["🌧️","Freezing rain"],67:["🌧️","Freezing rain"],71:["🌨️","Light snow"],73:["🌨️","Snow"],75:["❄️","Heavy snow"],77:["🌨️","Snow grains"],80:["🌦️","Showers"],81:["🌧️","Showers"],82:["⛈️","Heavy showers"],85:["🌨️","Snow showers"],86:["🌨️","Snow showers"],95:["⛈️","Thunderstorm"],96:["⛈️","Thunderstorm, hail"],99:["⛈️","Thunderstorm, hail"]};
+const wmo=c=>WMO[c]||["🌡️","—"];
+let cityIdx=0;
+async function loadWeather(city){
+  $("#wxCityName").textContent=city.name.toUpperCase();
+  const url="https://api.open-meteo.com/v1/forecast?latitude="+city.lat+"&longitude="+city.lon+
+    "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m"+
+    "&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max"+
+    "&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone="+encodeURIComponent(city.tz)+"&forecast_days=5";
+  try{
+    const r=await fetch(url);if(!r.ok)throw new Error(r.status);
+    const d=await r.json(),cur=d.current,day=d.daily;
+    const [icon,label]=wmo(cur.weather_code);
+    const days=day.time.map((t,i)=>{
+      const name=i===0?"Today":new Date(t+"T12:00:00").toLocaleDateString("en-US",{weekday:"short"});
+      const [di]=wmo(day.weather_code[i]);
+      return '<div><b>'+name+'</b><div class="i">'+di+'</div><span>'+Math.round(day.temperature_2m_max[i])+'° / '+Math.round(day.temperature_2m_min[i])+'°</span></div>';
+    }).join("");
+    const nowHtml='<div class="wx-now"><div class="wx-icon">'+icon+'</div><div><div class="wx-temp">'+Math.round(cur.temperature_2m)+'°F</div>'+
+      '<div class="wx-sub">'+esc(label)+' • Feels like '+Math.round(cur.apparent_temperature)+'°<br>Wind '+Math.round(cur.wind_speed_10m)+' mph • Humidity '+Math.round(cur.relative_humidity_2m)+'%</div></div></div>';
+    $("#wxMini").innerHTML=nowHtml+'<div class="wx-days">'+days+'</div>';
+    $("#wxBig").innerHTML='<div><h3 style="margin:0 0 10px;font-size:24px">'+esc(city.name)+'</h3>'+nowHtml+
+      '<p class="wx-sub" style="margin-top:12px">Chance of precipitation today: '+(day.precipitation_probability_max&&day.precipitation_probability_max[0]!=null?day.precipitation_probability_max[0]+"%":"—")+'</p></div>'+
+      '<div class="wx-days" style="margin:0">'+days+'</div>';
+    $("#hWeather").textContent=city.name+" "+icon+" "+Math.round(cur.temperature_2m)+"°F";
+  }catch(e){
+    $("#wxMini").innerHTML='<p style="color:var(--mut);font-weight:700">Weather is unavailable right now. <button class="btn" type="button" onclick="loadWeather(CITIES[cityIdx])">Try again</button></p>';
+    $("#wxBig").innerHTML='<p>Weather is unavailable right now. Check your connection and tap a city to retry.</p>';
+  }
+}
+$("#cities").innerHTML=CITIES.map((c,i)=>'<button type="button" class="city" data-i="'+i+'">'+esc(c.name)+'</button>').join("")+
+  '<button type="button" class="city" id="geoBtn">📍 My location</button>';
+function pickCity(i){
+  cityIdx=i;
+  document.querySelectorAll(".city[data-i]").forEach((b,j)=>b.classList.toggle("on",j===i));
+  loadWeather(CITIES[i]);
+}
+document.querySelectorAll(".city[data-i]").forEach(b=>b.addEventListener("click",()=>pickCity(+b.dataset.i)));
+$("#geoBtn").addEventListener("click",()=>{
+  if(!navigator.geolocation){alert("Location is not available in this browser.");return;}
+  $("#geoBtn").textContent="📍 Locating…";
+  navigator.geolocation.getCurrentPosition(p=>{
+    $("#geoBtn").textContent="📍 My location";
+    document.querySelectorAll(".city[data-i]").forEach(b=>b.classList.remove("on"));
+    loadWeather({name:"Your area",lat:p.coords.latitude,lon:p.coords.longitude,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"auto"});
+  },()=>{$("#geoBtn").textContent="📍 My location";alert("Could not get your location. Pick a city instead.");},{timeout:10000});
+});
+pickCity(0);
+setInterval(()=>loadWeather(CITIES[cityIdx]),15*60*1000);
+
+/* ---------- install prompt ---------- */
+let installEvent=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;$("#installBtn").hidden=false;});
+$("#installBtn").addEventListener("click",async()=>{if(installEvent){installEvent.prompt();installEvent=null;$("#installBtn").hidden=true;}});
+</script>
+</body>
+</html>
